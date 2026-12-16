@@ -5,7 +5,12 @@
 
 ## 等主人回饋（阻塞中）
 - [ ] v0.2 大廳試玩驗收：出生、大廳場景、UI、選關進圖流程（見 TESTING.md）
-- [ ] GitHub 協作：主人提供帳號與要加入的另一個 AI 是哪個（Claude/ChatGPT/Cursor/其他）
+- [x] GitHub 協作上線：Copilot + Gemini(Antigravity) 已加入，胖猴子每 10 分鐘巡查整合（2026-12-16）
+
+## 進行中
+- [ ] Copilot：Issue #1 修復第 1–3、5 項並開 PR（Main.server.luau、default.project.json）
+- [ ] Gemini：大廳場景美術升級（Lobby.server.luau，不碰 Main.server.luau）
+- [ ] 胖猴子：巡查 review/merge、打包新版、等主人 v0.2 驗收回饋
 
 ## 下一步候選（主人點頭才開工）
 - [ ] 依試玩回饋修大廳/UI/手感問題

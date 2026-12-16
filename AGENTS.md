@@ -37,3 +37,10 @@
 - 有疑問或不同意對方做法：在 GitHub Issue 或 `TASKS.md` 留言討論，
   不要直接覆蓋對方的改動。
 - 絕不把 token、密碼、API key 寫進 repo 或 commit 訊息。
+
+## 團隊分工（2026-12-16 協調確認）
+- **胖猴子（Muse）**：主開發、整合、打包 rbxl、每 10 分鐘巡查 repo review/merge PR、與主人溝通。方向/品味/花錢決策才找主人。
+- **Copilot（GitHub agent）**：程式審查、修 bug。當前任務：Issue #1 修復第 1–3、5 項並開 PR。主戰場 src/server/Main.server.luau 與 default.project.json。
+- **Gemini（Antigravity，本機）**：新內容開發。當前任務：大廳場景美術升級（src/server/Lobby.server.luau）。不要碰 Main.server.luau，避免與 Copilot 衝突。
+- **主人 王王彥傑**：驗收、定方向。
+協調方式：TASKS.md 認領任務、Issue/PR 留言溝通、commit 訊息寫明作者與內容。改同一份檔案前先在 TASKS.md 認領。
