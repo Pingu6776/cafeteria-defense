@@ -15,6 +15,11 @@ Open `~/workspace/roblox-game/cafeteria-defense-v0.2.rbxl` and press Play (F5).
 - In the center of the north wall is the glowing **PLAY portal** (green light gate + gold fork relief + lamp posts on both sides). Walk up and press **E** to open level select.
 - Northwest is the serving counter (food warming trays, menu wall, red queue rope); northeast is the **level wall** (press E there to open level select too).
 - Also: four sets of cafeteria tables and chairs, posters, a clock, potted plants, a tray return rack, a janitor closet door, hanging banners, and ring chandeliers. You can jump up and stand on walls, counters, tables, and display stands.
+- **Lobby Art Upgrade Checkpoints (2026-12-16)**:
+  - **Floor & Architecture**: Marble/SmoothPlastic checkerboard tiles with subtle shade jitter, slate/brass perimeter trim, wall pilasters with brass sconces, framed posters, central glass skylight flanked by ceiling coffers, afternoon window light shafts, west-facing east-wall clock with hour ticks (set to 3:12), and double-sided aisle banners ("CAFETERIA" / "DEFENSE").
+  - **Serving Counter**: Paneled counter front with a 3-rail stainless tray slide, five distinct 3D food wells (steaming soup with ladle, curry & rice, apple salad, meatballs, cinnamon rolls) under copper heat lamps, segmented drooping red velvet queue ropes, back-wall prep shelves with hanging pans, and a napkin/cutlery/register station.
+  - **Tables, Stands & Perimeter Props**: Four dining tables with condiment caddies and varied tray meals (plus Jay's notebook and pencil at the southeast table); each tower stand has a cantilevered pole spotlight, brass corner bollards, and tower-specific storytelling props (apple crate/fork rack, copper soup pot/bowls, ice crystals/milk stack, chopstick quiver/bullseye, mini tray tower/gold tokens, brass bell/gold apples); south/east corners feature a cork bulletin board ("CLUBS & INVENTIONS"), Apple Soda vending machine, water fountain, stacked chairs, and wet-floor sign by the janitor's closet.
+  - **Flow Check**: Spawn position, all 6 tower plaque **E (View Tower)** prompts, PLAY portal and level wall **E** prompts, and all 3 NPC **E (Talk)** dialogues remain unobstructed and in English.
 
 ## 3. NPC Dialogue (walk up and press E to talk)
 - **Lunch Lady Mei**: behind the serving counter, wearing a chef hat and holding a ladle.

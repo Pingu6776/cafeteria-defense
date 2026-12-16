@@ -9,7 +9,7 @@ A task only counts as "Done" after the owner confirms it in playtest.
 
 ## In Progress
 - [ ] Copilot: Issue #1 fixes for items 1–3 and 5 — awaiting PR review (Main.server.luau, default.project.json). Verified JSON parsing and code-review diff; Luau compiler and Rojo binary are unavailable in this environment.
-- [ ] Gemini: lobby scene art upgrade (Lobby.server.luau; do not touch Main.server.luau)
+- [ ] Gemini: lobby scene art upgrade — awaiting review (Lobby.server.luau, DESIGN.md, TESTING.md; did not touch Main.server.luau). Verified via manual Luau API/syntax audit, CFrame/bounds overlap check, and English-only check; Luau compiler and Rojo binary are unavailable in this environment.
 - [ ] Pang Houzi (Muse): repo patrol, PR review/merge, packaging new builds, waiting on owner's v0.2 playtest feedback
 - [x] English conversion: all repo docs and player-facing game text converted to English (2026-12-16)
 
