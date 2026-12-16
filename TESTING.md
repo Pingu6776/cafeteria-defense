@@ -36,6 +36,13 @@ Open `~/workspace/roblox-game/cafeteria-defense-v0.2.rbxl` and press Play (F5).
 - When the match ends (victory, or the vault is overrun) → results screen plus a toast at top-right granting rewards (coins + XP, possibly a level-up). Press "**Back to Lobby**" to teleport back and restore the lobby HUD, or "Play Again" to restart in place.
 - Player data (coins/XP/level/wins) saves to DataStore; if API access is off in Studio testing it automatically falls back to in-memory saves (reset on restart) without errors.
 
+## 6. Security and Spawn Regression
+- Sending NaN or infinite placement coordinates should produce no tower placement and no model/CFrame errors.
+- Match controls (starting waves, changing speed, restarting, or returning to lobby) should affect the match only from a player whose location is the match. Lobby players should not reset or control an active match.
+- Starting a wave twice quickly should start only one wave.
+- Enemy models should keep their intended body pose and should not drift farther out of position as they walk or fly.
+- `MapSpawn` should exist in the static project data and remain usable even before `Scene.server.luau` creates its runtime map.
+
 ## Known Limitations
 - Multiplayer: one shared match per server (anyone pressing start teleports everyone into the map; players who join mid-match wait in the lobby for the next match). No rooms/matchmaking.
 - Quests, golden-fork treasure hunts, and secret rooms are **not in v0.2** (fundamentals first, per the owner's direction; they come later).

@@ -171,6 +171,37 @@
           "AllowTeamChangeOnTouch": false,
           "Duration": 0
         }
+      },
+      "MapSpawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "CanCollide": true,
+          "CanQuery": true,
+          "CanTouch": false,
+          "Size": [
+            10,
+            1,
+            10
+          ],
+          "Position": [
+            -52,
+            0.62,
+            26
+          ],
+          "Color": [
+            0.24,
+            0.59,
+            0.58
+          ],
+          "Material": "SmoothPlastic",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth",
+          "Neutral": true,
+          "Enabled": false,
+          "AllowTeamChangeOnTouch": false,
+          "Duration": 0
+        }
       }
     }
   }

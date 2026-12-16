@@ -360,6 +360,9 @@ PlaceTower.OnServerEvent:Connect(function(player: Player, towerId: any, gx: any,
 	if type(towerId) ~= "string" or type(gx) ~= "number" or type(gz) ~= "number" then
 		return
 	end
+	if gx ~= gx or gz ~= gz or math.abs(gx) == math.huge or math.abs(gz) == math.huge then
+		return
+	end
 	local def = GameData.Towers[towerId]
 	if not def or not state.InMatch or playerLocation[player] ~= "Match"
 		or state.Phase == "Victory" or state.Phase == "Defeat" then
@@ -403,6 +406,9 @@ local function findTower(id: any)
 end
 
 UpgradeTower.OnServerEvent:Connect(function(player: Player, id: any)
+	if not state.InMatch or playerLocation[player] ~= "Match" then
+		return
+	end
 	local tower = findTower(id)
 	if not tower or tower.Owner ~= player or tower.Level >= 3 then
 		return
@@ -421,6 +427,9 @@ UpgradeTower.OnServerEvent:Connect(function(player: Player, id: any)
 end)
 
 SellTower.OnServerEvent:Connect(function(player: Player, id: any)
+	if not state.InMatch or playerLocation[player] ~= "Match" then
+		return
+	end
 	local tower = findTower(id)
 	if not tower or tower.Owner ~= player then
 		return
@@ -440,6 +449,9 @@ SellTower.OnServerEvent:Connect(function(player: Player, id: any)
 end)
 
 SetTargetMode.OnServerEvent:Connect(function(player: Player, id: any, mode: any)
+	if not state.InMatch or playerLocation[player] ~= "Match" then
+		return
+	end
 	local tower = findTower(id)
 	if tower and tower.Owner == player and (mode == "First" or mode == "Strong" or mode == "Last") then
 		tower.TargetMode = mode
@@ -502,9 +514,10 @@ local function spawnEnemy(enemyId: string, wave: number)
 	model:PivotTo(CFrame.new(startPos.X, flyY, startPos.Z))
 	model.Parent = enemiesFolder
 	local baseCFs = {}
+	local spawnPivot = model:GetPivot()
 	for _, d in model:GetDescendants() do
 		if d:IsA("BasePart") then
-			baseCFs[d] = d.CFrame
+			baseCFs[d] = d.CFrame * spawnPivot:Inverse()
 		end
 	end
 	local enemy = {
@@ -738,17 +751,23 @@ local function runWave()
 	state.Spawning = false
 end
 
-StartWave.OnServerEvent:Connect(function(_player: Player, maxWave: any)
-	if not state.InMatch or state.Phase ~= "Lobby" then
+StartWave.OnServerEvent:Connect(function(player: Player, maxWave: any)
+	if not state.InMatch or playerLocation[player] ~= "Match"
+		or state.Phase ~= "Lobby" or state.Spawning
+		or state.Wave >= state.MaxWave then
 		return
 	end
 	if state.Wave == 0 and (maxWave == 15 or maxWave == 20) then
 		state.MaxWave = maxWave
 	end
+	state.Spawning = true
 	task.spawn(runWave)
 end)
 
-SetSpeed.OnServerEvent:Connect(function(_player: Player, speed: any)
+SetSpeed.OnServerEvent:Connect(function(player: Player, speed: any)
+	if not state.InMatch or playerLocation[player] ~= "Match" then
+		return
+	end
 	if speed == 1 or speed == 2 then
 		state.Speed = speed
 		broadcastState()
@@ -795,6 +814,9 @@ local function setSpawnMode(inMatch: boolean)
 end
 
 StartMatchEvent.OnServerEvent:Connect(function(player: Player, difficulty: any, maxWave: any)
+	if playerLocation[player] ~= "Lobby" then
+		return
+	end
 	if state.InMatch and state.Phase ~= "Victory" and state.Phase ~= "Defeat" then
 		ToastEvent:FireClient(player, "Match in progress — finish this one before starting another!", "Info")
 		return
@@ -815,7 +837,10 @@ StartMatchEvent.OnServerEvent:Connect(function(player: Player, difficulty: any, 
 	broadcastState()
 end)
 
-ReturnToLobbyEvent.OnServerEvent:Connect(function(_player: Player)
+ReturnToLobbyEvent.OnServerEvent:Connect(function(player: Player)
+	if not state.InMatch or playerLocation[player] ~= "Match" then
+		return
+	end
 	resetMatch()
 	state.InMatch = false
 	setSpawnMode(false)
@@ -828,8 +853,8 @@ ReturnToLobbyEvent.OnServerEvent:Connect(function(_player: Player)
 	broadcastState()
 end)
 
-RestartGame.OnServerEvent:Connect(function(_player: Player)
-	if not state.InMatch then
+RestartGame.OnServerEvent:Connect(function(player: Player)
+	if not state.InMatch or playerLocation[player] ~= "Match" then
 		return
 	end
 	resetMatch()
@@ -940,12 +965,10 @@ RunService.Heartbeat:Connect(function(dt)
 		-- Move via the model pivot, then swing legs/arms (relative to the original CFrame)
 		local model = enemy.Model
 		if model then
-			local oldPivot = model:GetPivot()
-			local delta = rootCF * oldPivot:Inverse()
+			model:PivotTo(rootCF)
 			for part, baseCF in enemy.BaseCFs do
 				if part.Parent then
-					part.CFrame = delta * baseCF
-					enemy.BaseCFs[part] = part.CFrame
+					part.CFrame = rootCF * baseCF
 				end
 			end
 			if not enemy.Def.Flying then

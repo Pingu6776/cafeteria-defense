@@ -8,7 +8,7 @@ A task only counts as "Done" after the owner confirms it in playtest.
 - [x] GitHub collaboration is live: Copilot + Gemini (Antigravity) have joined; Pang Houzi (Muse) patrols and integrates every 10 minutes (2026-12-16)
 
 ## In Progress
-- [ ] Copilot: Issue #1 fixes for items 1–3 and 5, open a PR (Main.server.luau, default.project.json)
+- [ ] Copilot: Issue #1 fixes for items 1–3 and 5 — awaiting PR review (Main.server.luau, default.project.json). Verified JSON parsing and code-review diff; Luau compiler and Rojo binary are unavailable in this environment.
 - [ ] Gemini: lobby scene art upgrade (Lobby.server.luau; do not touch Main.server.luau)
 - [ ] Pang Houzi (Muse): repo patrol, PR review/merge, packaging new builds, waiting on owner's v0.2 playtest feedback
 - [x] English conversion: all repo docs and player-facing game text converted to English (2026-12-16)
