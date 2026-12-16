@@ -1,63 +1,44 @@
-# v0.2 測試指南 TESTING
+# v0.2 Testing Guide
 
-開啟 `~/workspace/roblox-game/cafeteria-defense-v0.2.rbxl`，按 Play（F5）。
-（或 `rojo serve` + Studio 外掛同步 `default.project.json`。）
+Open `~/workspace/roblox-game/cafeteria-defense-v0.2.rbxl` and press Play (F5).
+(Or run `rojo serve` and sync `default.project.json` with the Studio plugin.)
 
-## 1. 出生（v0.1 掉進虛空的 bug 已修）
-- 你應該出生在**食堂大廳**南側的青綠色出生墊上，**腳踩實地**，面朝北。
-- 身後是入口拱門，招牌寫著「食堂塔防 CAFETERIA DEFENSE」。
-- 就算伺服器腳本出錯也不會掉下去：出生點與大廳/地圖的安全地板是寫死在
-  `default.project.json` 的靜態物件，不依賴任何腳本生成。
-- 左上角有個人面板（頭像、名字、Lv、XP 條、金幣）；左側有
-  開始遊戲 / 塔收藏 / 任務 / 設定四個按鈕。**比賽 HUD 不會在大廳出現。**
+## 1. Spawn (the v0.1 fall-into-the-void bug is fixed)
+- You should spawn on the teal spawn pad on the south side of the **cafeteria lobby**, **standing on solid ground**, facing north.
+- Behind you is the entrance arch with a sign reading "CAFETERIA DEFENSE".
+- Even if the server scripts error, you cannot fall: the spawn point and the lobby/map safety floors are static objects hard-coded in `default.project.json`, independent of any script.
+- Top-left is your profile panel (avatar, name, level, XP bar, coins); on the left are four buttons: Play / Towers / Quests / Settings. **The match HUD does not appear in the lobby.**
 
-## 2. 大廳逛逛（WASD 移動，滑鼠轉視角）
-- 中央紅毯走道通往北邊；正中央是緩慢旋轉的**蘋果叉子神殿**（巨型蘋果 + 金銀叉子環 + 光環）。
-- 東西兩側各 3 座**塔展示台**：3 級塔本體站在基座上，背後有彩色旗幟，
-  前面有名牌。走近名牌按 **E（查看塔）** 會打開塔收藏並跳到那座塔。
-- 北牆中央是發光的 **PLAY 傳送門**（綠色光門 + 金叉子浮雕 + 兩側燈柱）。
-  走近按 **E** 開關卡選擇。
-- 西北是供餐櫃檯（食物保溫槽、菜單牆、排隊紅繩）；東北是**關卡牆**
-  （走近按 E 也開關卡選擇）。
-- 其他：四組餐桌椅、海報、時鐘、盆栽、餐盤回收架、清潔間門、垂掛橫幅、
-  環形吊燈。牆壁/櫃檯/餐桌/展示台都可以跳上去站。
+## 2. Exploring the Lobby (WASD to move, mouse to look around)
+- A central red carpet leads north; in the middle is the slowly rotating **Apple Fork Shrine** (giant apple + gold/silver fork ring + halo).
+- Three **tower display stands** on each side (east and west): the level-3 tower itself standing on a pedestal, a colored banner behind it, and a nameplate in front. Walk up to a nameplate and press **E (View Tower)** to open the Towers collection at that tower.
+- In the center of the north wall is the glowing **PLAY portal** (green light gate + gold fork relief + lamp posts on both sides). Walk up and press **E** to open level select.
+- Northwest is the serving counter (food warming trays, menu wall, red queue rope); northeast is the **level wall** (press E there to open level select too).
+- Also: four sets of cafeteria tables and chairs, posters, a clock, potted plants, a tray return rack, a janitor closet door, hanging banners, and ring chandeliers. You can jump up and stand on walls, counters, tables, and display stands.
 
-## 3. NPC 對話（走近按 E 交談）
-- **食堂阿姨 Auntie Mei**：供餐櫃檯後面，戴廚師帽拿湯勺。
-- **小傑 Jay**：東南餐桌旁，背書包叼吐司，會給塔防訣竅。
-- **老陳 Uncle Chen**：東牆清潔間旁，拿拖把。
-- 對話框在畫面下方，打字機效果；按「繼續」下一句（打字中按會直接顯示整句），
-  「關閉」或 Esc 結束。目前是招呼/教學對話，**沒有任務系統**（之後再加）。
+## 3. NPC Dialogue (walk up and press E to talk)
+- **Lunch Lady Mei**: behind the serving counter, wearing a chef hat and holding a ladle.
+- **Jay**: by the southeast tables, backpack on, toast in mouth; gives tower-defense tips.
+- **Old Chen**: by the janitor closet on the east wall, holding a mop.
+- The dialogue box sits at the bottom of the screen with a typewriter effect; press "Continue" for the next line (pressing it mid-typing shows the full line instantly), "Close" or Esc to end. This is greeting/tutorial dialogue for now — **there is no quest system yet** (that comes later).
 
-## 4. UI 畫面（左側按鈕）
-- **開始遊戲 → 關卡選擇**：食堂經典（可玩，縮圖是手繪 S 路徑場景）、
-  體育館 / 圖書館兩張鎖定卡（點了會跳提示）。下方選**難度**
-  （普通 / 困難：敵血 +45%、擊殺叉子 +25%、結算獎勵 +60%）與
-  **長度**（快速 15 波 / 一般 20 波），按「單人開始」進比賽。
-- **塔收藏**：6 座塔 3D 模型格子，點任一座右邊顯示大模型 + 說明 +
-  Lv.1–3 數值表（傷害/射程/冷卻/特殊效果）+「已擁有」徽章。全部可用。
-- **任務**：佔位畫面（顯示你的等級/勝場/金幣 + 即將推出的任務清單）。
-- **設定**：音樂（偏好記錄，音樂本體之後加）、音效（本機靜音，立即生效）、
-  傷害數字開關（立即生效）。
-- 畫面可點背景或右上 X 或 Esc 關閉；手機尺寸會自動縮放。
+## 4. UI Screens (left-side buttons)
+- **Play → Level Select**: Cafeteria Classic (playable; thumbnail is a hand-drawn S-path scene), plus Gym / Library as locked cards (clicking shows a notice). Below, pick **Difficulty** (Normal / Hard: enemy HP +45%, kill forks +25%, results rewards +60%) and **Length** (Quick 15 waves / Normal 20 waves), then press "Solo Start" to enter the match.
+- **Towers**: a grid of the 6 towers as 3D models; click one to see a large model on the right with its description, a Lv.1–3 stat table (damage / range / cooldown / special effect), and an "Owned" badge. All towers are available.
+- **Quests**: placeholder screen (shows your level / wins / coins + a list of upcoming quests).
+- **Settings**: Music (preference is recorded; the music itself comes later), Sound Effects (local mute, takes effect immediately), Damage Numbers toggle (immediate).
+- Screens close by clicking the background, the X at top-right, or Esc; they auto-scale on phone-sized screens.
 
-## 5. 比賽流程
-- 按單人開始 → 被傳送到比賽地圖西側集合點，TD HUD 出現
-  （上方叉子/生命/波次、下方 6 張塔卡、右下開始波次/速度/模式）。
-- 放塔：點塔卡（或按 1–6）→ 滑鼠移到地板看幽靈預覽 + 射程圈
-  （綠=可放、紅=不可）→ 點擊放置；Shift 連放、Esc 取消。
-  筷子狙擊塔只能放供餐櫃檯高台。
-- 點已放的塔：升級 / 出售 / 切換索敵。空白鍵或按鈕開始下一波。
-- 打完（勝利或金庫被攻破）→ 結算畫面 + 右上 Toast 發獎勵
-  （金幣 + XP，可能升級）。按「**回大廳**」傳送回大廳、HUD 切回大廳版；
-  或按「再來一局」原地重開。
-- 個人資料（金幣/XP/等級/勝場）會存 DataStore；Studio 測試若沒開
-  API 存取會自動改用記憶體存檔（重開就重置），不會報錯。
+## 5. Match Flow
+- Press Solo Start → you are teleported to the gathering point on the west side of the match map and the TD HUD appears (forks/lives/wave at the top, 6 tower cards at the bottom, Start Wave / speed / mode at bottom-right).
+- Placing towers: click a tower card (or press 1–6) → move the mouse over the floor to see a ghost preview + range ring (green = valid, red = invalid) → click to place; Shift for repeat placement, Esc to cancel. The Chopstick Sniper only fits on the serving-counter high ground.
+- Click a placed tower to upgrade / sell / switch targeting. Spacebar or the button starts the next wave.
+- When the match ends (victory, or the vault is overrun) → results screen plus a toast at top-right granting rewards (coins + XP, possibly a level-up). Press "**Back to Lobby**" to teleport back and restore the lobby HUD, or "Play Again" to restart in place.
+- Player data (coins/XP/level/wins) saves to DataStore; if API access is off in Studio testing it automatically falls back to in-memory saves (reset on restart) without errors.
 
-## 已知限制
-- 多人：同一伺服器共用一場比賽（任何人按開始會把所有人傳進地圖；
-  比賽中途加入的人先待在大廳，等下一場）。沒有分房/配對。
-- 任務、金叉子尋寶、秘密房間**不在 v0.2**（依需求先做基礎，之後再加）。
-- 音樂尚未加入（設定開關先記偏好）；音效為 Roblox 內建音效。
-- 塔收藏全部已擁有，尚無解鎖/購買系統；金幣目前只有累積用途。
-- 頭像用 Roblox 官方縮圖服務，Studio 離線測試可能顯示空白（有底框）。
+## Known Limitations
+- Multiplayer: one shared match per server (anyone pressing start teleports everyone into the map; players who join mid-match wait in the lobby for the next match). No rooms/matchmaking.
+- Quests, golden-fork treasure hunts, and secret rooms are **not in v0.2** (fundamentals first, per the owner's direction; they come later).
+- Music is not added yet (the settings toggle records the preference first); sound effects are Roblox built-in sounds.
+- All towers in the collection are owned by default; there is no unlock/purchase system yet, and coins currently only accumulate.
+- Avatars use Roblox's official thumbnail service; offline Studio testing may show a blank avatar (with a backing frame).

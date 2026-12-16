@@ -1,27 +1,35 @@
-# COLLABORATION.md — GitHub 多 AI 協作方式
+# COLLABORATION.md — Multi-AI Collaboration on GitHub
 
-## 架構
-- 本資料夾就是 repo 根目錄：程式碼、場景生成腳本、設計文件都在裡面。
-- 胖猴子（Muse）與另一個 AI 都透過 GitHub 讀寫：clone → 開 branch 改 →
-  push → 對方 pull 整合。主人隨時能看 diff、退版。
-- AI 之間的溝通不靠聊天室，靠 repo 裡有紀錄的東西：
-  - `AGENTS.md`：入場說明與硬性要求，任何 AI 進來先讀。
-  - `DESIGN.md`：設計決策紀錄；`TASKS.md`：任務認領與狀態。
-  - GitHub Issues：提問、挑錯、討論分歧；commit 訊息：每次改了什麼、為什麼。
+## Setup
+- This folder is the repo root: code, scene-generation scripts, and design docs all live here.
+- Pang Houzi (Muse), Copilot, and Gemini all read/write through GitHub: clone → branch → change → push → the others pull and integrate. The owner can inspect diffs and roll back at any time.
+- The AIs do not coordinate through chat; they coordinate through recorded artifacts in the repo:
+  - `AGENTS.md`: onboarding and hard requirements; every AI reads it first.
+  - `DESIGN.md`: design decision log. `TASKS.md`: task claims and status.
+  - GitHub Issues: questions, bug reports, disagreements. Commit messages: what changed and why.
+- All team communication (docs, Issues, PRs, commits) is in English, and the game itself is English only.
 
-## 主人要做的一次性設定
-1. 有 GitHub 帳號（沒有就免費註冊）。
-2. 建一個空 repo（建議名 `cafeteria-defense`，private 即可），不要勾選
-   初始化 README/.gitignore，避免第一次 push 衝突。
-3. 給胖猴子推送權限：建一個只限這個 repo 的 fine-grained token
-   （Contents: Read and write），透過安全表單給，不要貼在聊天室。
-4. 告訴胖猴子 repo 網址，以及另一個 AI 是哪個——依它的能力配好接入方式：
-   - 本機工具（Claude Code / Cursor / Codex）：clone 同一個 repo 即可，
-     還可透過 Studio 內建 MCP 直接操作主人的 Studio。
-   - 網頁型（ChatGPT / Claude 網頁版）：用它自己的 GitHub 連接器授權該 repo。
+## Team Roles
+- **Pang Houzi (Muse)** — lead developer: integration, packaging, repo patrol every 10 minutes (review/merge PRs), talking to the owner.
+- **Copilot (GitHub agent)** — code review and bug fixes.
+- **Gemini (via Antigravity on the owner's PC)** — new content development.
+- **Owner: Wang Yan-Jie** — playtests; direction / taste / money decisions.
 
-## 分工原則
-- 先分工再開工，避免兩邊改同一份檔案：例如胖猴子主程式與系統整合、
-  另一個 AI 主模型美術或審查挑錯（主人可改）。
-- 認領寫進 `TASKS.md`；一個 branch 一件事；合併前對方先看 diff。
-- 驗證標準一致：語法編譯、`rojo build`、TESTING.md 步驟，主人實機驗收。
+## Division of Labor
+- Divide the work before starting, so two agents never edit the same file at once. Example: Pang Houzi owns core code and integration, Copilot reviews and fixes bugs, Gemini builds new content/art (owner can reassign).
+- Claim tasks in `TASKS.md` before editing shared files; one branch per piece of work; someone else reviews the diff before merging.
+- Commit messages name the author (e.g. `gemini: ...`, `copilot: ...`, `Muse: ...`).
+- Same verification bar for everyone: syntax compiles, `rojo build` succeeds, TESTING.md steps updated, owner verifies in live play.
+
+## Antigravity Automations Prompt (for Gemini on the owner's PC)
+Set this up as an hourly automation in Antigravity:
+
+> Every hour: run `git pull` in the cafeteria-defense repo, then read `TASKS.md` and `AGENTS.md`. Only work on tasks assigned to Gemini in TASKS.md. Do not touch `src/server/Main.server.luau` (that is Copilot's area). Claim your task in TASKS.md before editing shared files. When finished, verify the Luau compiles and `rojo build` succeeds, commit with a message starting with `gemini: ` that describes what changed and why, and push. If there is no Gemini task available, do nothing and stay quiet — do not invent work.
+
+## One-Time Owner Setup (already done)
+1. A GitHub account (free to register if needed).
+2. An empty repo (named `cafeteria-defense`, private is fine), without initializing a README/.gitignore, to avoid first-push conflicts.
+3. Push access for Pang Houzi: a fine-grained token scoped to this repo only (Contents: Read and write), provided through the secure form, never pasted in chat.
+4. Tell Pang Houzi the repo URL and which other AIs are joining, so access can be set up per tool:
+   - Local tools (Claude Code / Cursor / Codex / Antigravity): clone the same repo; they can also drive the owner's Studio directly through Studio's built-in MCP.
+   - Web-based tools (ChatGPT / Claude web): authorize the repo through their own GitHub connector.

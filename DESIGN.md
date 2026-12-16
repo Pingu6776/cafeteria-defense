@@ -1,32 +1,24 @@
-# DESIGN.md — 設計決策紀錄
+# DESIGN.md — Design Decision Log
 
-完整研究與來源見 `research.md`、`research-td-games.md`、`research-craft.md`。
-這份只記「已經定了什麼」，新決策往下加，不要改舊紀錄。
+Full research and sources: `research.md`, `research-td-games.md`, `research-craft.md`.
+This file only records what has already been decided. Append new decisions below; do not rewrite old entries.
 
-## 定位
-- TDS 式經典配置塔防 + 食堂迷因可讀性；不跟抽卡巨頭拼收集量。
-- 守住叉子金庫、別讓校長沒收所有叉子。1–4 人合作，快速 15 波 / 一般 20 波。
-- 長期耐玩優先：決策密度（塔位/經濟/索敵/升級時機）、精通曲線、
-  確定性進度；變現只考慮皮膚/便利，不做付費抽卡。
+## Positioning
+- Classic TDS-style loadout tower defense + cafeteria-meme readability; we do not compete with gacha giants on collection size.
+- Defend the Fork Vault and stop the Principal from confiscating every fork. 1–4 player co-op, Quick mode 15 waves / Normal mode 20 waves.
+- Long-term replayability first: decision density (tower placement / economy / targeting / upgrade timing), a mastery curve, deterministic progression. Monetization, if any, is skins/convenience only — no paid gacha.
 
-## 已定案
-- **6 座塔**，各 3 級、模型與投射物有可見變化；確定性解鎖、每型上限防 spam：
-  蘋果叉子發射器（早期 DPS）、湯勺濺射（AoE）、筷子狙擊（供餐櫃檯高台限定，
-  打隱形/飛行）、牛奶盒冷凍（減速）、餐盤堆疊機（經濟）、午餐鈴（光環輔助）。
-- **敵人每種教一個反制**：基礎/快速/群體/裝甲/隱形/飛行/暈塔小 Boss/
-  校長 Boss（三階段）。錨點路徑移動，不用 Humanoid，保手機效能。
-- **地圖**：S 彎食堂，櫃檯面＝狙擊高台格；路徑箭頭、綠/紅放置預覽+射程圈。
-- **大廳優先**（2026-12-16 主人指示）：先進大廳逛、看塔、選關，再進地圖；
-  彩蛋/隱藏塔/任務人是後期附加，基礎（功能/場景/UI）先做好。
-- **視覺**：全部自製模型與圖標、零 emoji、零外部資產；小色盤、
-  剪影優先、場景邊飾與故事道具、蘋果叉子地標。細節見 `research.md` 工藝段。
-- **伺服器權威**：現金/放置/傷害由伺服器驗證；個人資料 DataStore 存檔，
-  Studio 未開 API 時自動退回記憶體存檔、不崩潰。
+## Locked Decisions
+- **6 towers**, each with 3 levels and visible model/projectile changes; deterministic unlocks and per-type caps to prevent spam:
+  Apple Fork Launcher (early DPS), Soup Ladle Splash Cannon (AoE), Chopstick Sniper (serving-counter high ground only; hits stealth/flying), Milk Carton Freezer (slow), Tray Stacker (economy), Lunch Bell (aura support).
+- **Every enemy type teaches one counter:** basic / fast / swarm / armored / stealth / flying / tower-stunning mini-boss / Principal boss (three phases). Anchor-path movement, no Humanoids, to keep mobile performance.
+- **Map:** an S-bend cafeteria; counter tops are sniper high-ground tiles; path arrows, green/red placement preview plus range ring.
+- **Lobby first** (owner's direction, 2026-12-16): enter the lobby, look at towers, pick a level, then enter the map. Easter eggs / hidden towers / quest NPCs are later add-ons; fundamentals (functions/scene/UI) come first.
+- **Visuals:** all models and icons self-made, zero emoji, zero external assets; small color palette, silhouette-first, scene trim and storytelling props, an apple-fork landmark. Details in the craft section of `research.md`.
+- **Server-authoritative:** cash/placement/damage are validated by the server; player data saves to DataStore, and if Studio API access is off it falls back to in-memory saves without crashing.
 
-## 決策紀錄
-- 2026-12-16：放棄 pord / Third Option 主題，改選食堂塔防。
-- 2026-12-16：原型被評粗糙乏味（無自製模型、emoji 圖標、學校網站式 UI），
-  標準拉高：自創模型/UI、可用 Studio 免費資源但須驗證安全、參考成功案例再創新。
-- 2026-12-16：v0.1 進場掉虛空（地板不可碰撞＋出生點靠腳本生成）。
-  修法：出生點與安全地板靜態寫死在專案檔＋掉落救援，之後不得退回純腳本生成。
-- 2026-12-16：v0.2 大廳版交付；彩蛋/任務暫緩，基礎優先。
+## Decision Log
+- 2026-12-16: Dropped the pord / Third Option theme; chose Cafeteria Defense instead.
+- 2026-12-16: Prototypes were judged crude and boring (no self-made models, emoji icons, school-website-style UI). Bar raised: self-created models/UI, free Studio resources allowed only if verified safe, research successful games first, then innovate.
+- 2026-12-16: v0.1 dropped players into the void on join (non-collidable floors + script-created spawn). Fix: spawn point and safety floors hard-coded statically in the project file, plus a fall rescue. Never revert to purely script-generated spawns.
+- 2026-12-16: v0.2 lobby build delivered; easter eggs/quests deferred, fundamentals first.

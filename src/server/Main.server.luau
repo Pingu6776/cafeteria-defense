@@ -1,5 +1,5 @@
--- Main.server.luau — 食堂塔防伺服器權威邏輯
--- 放置/現金/傷害全部伺服器驗證；敵人沿路徑錨點移動（無 Humanoid，保手機效能）。
+-- Main.server.luau — Cafeteria Defense server-authoritative logic
+-- Placement/cash/damage are all server-validated; enemies move along path waypoints (no Humanoid, for mobile performance).
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -27,7 +27,7 @@ local ProfileUpdateEvent = Remotes:WaitForChild("ProfileUpdate")
 local ToastEvent = Remotes:WaitForChild("Toast")
 local RequestSyncEvent = Remotes:WaitForChild("RequestSync")
 
--- 大廳在 X=400、比賽地圖在原點；出生點切換 + 傳送都以這兩個座標為準
+-- Lobby sits at X=400, match map at the origin; spawn switching + teleports key off these two coordinates
 local LOBBY_SPAWN_CF = CFrame.new(400, 3.5, 32)
 local MAP_SPAWN_CF = CFrame.new(-52, 3.5, 26)
 local playerLocation = {} -- [Player] = "Lobby" | "Match"
@@ -55,12 +55,12 @@ local function playSound(parent: Instance, id: string, volume: number, pitch: nu
 	end)
 end
 
--- ===== 狀態 =====
+-- ===== State =====
 local state = {
-	InMatch = false, -- false = 所有人在大廳；true = 比賽進行中（Phase 為比賽子狀態）
+	InMatch = false, -- false = everyone in the lobby; true = match in progress (Phase is the match sub-state)
 	Difficulty = "Normal", -- Normal / Hard
-	Rewarded = false, -- 本場結算獎勵是否已發（防重複）
-	MatchGen = 0, -- 每場遞增，讓舊波次協程自動失效
+	Rewarded = false, -- whether end-of-match rewards were already granted (anti-duplicate)
+	MatchGen = 0, -- increments each match so stale wave coroutines invalidate themselves
 	Phase = "Lobby", -- Lobby / Wave / Victory / Defeat
 	Wave = 0,
 	MaxWave = 15,
@@ -86,7 +86,7 @@ local fxFolder = Instance.new("Folder")
 fxFolder.Name = "Fx"
 fxFolder.Parent = workspace
 
--- 路徑累計長度
+-- Cumulative path length
 local pathPts = GameData.PathPoints
 local pathSegs = {}
 local pathTotal = 0
@@ -141,7 +141,7 @@ local function addCash(player: Player, amount: number)
 	end
 end
 
--- ===== 存檔（XP/等級/勝場） =====
+-- ===== Profile (XP/Level/Wins) =====
 local profileStore = nil
 pcall(function()
 	profileStore = DataStoreService:GetDataStore("CafeteriaDefense_v1")
@@ -167,7 +167,7 @@ local function loadProfile(player: Player)
 	return data
 end
 
--- 等級曲線：Lv L 需要 120*(L-1)^2 XP
+-- Level curve: Lv L requires 120*(L-1)^2 XP
 local function levelForXP(xp: number): number
 	return math.floor(math.sqrt(math.max(xp, 0) / 120)) + 1
 end
@@ -212,10 +212,10 @@ local function awardMeta(player: Player, coins: number, xp: number, reason: stri
 	profile.Coins += coins
 	profile.XP += xp
 	sendProfile(player)
-	ToastEvent:FireClient(player, ("%s  +%d 金幣 · +%d XP"):format(reason, coins, xp), "Reward")
+	ToastEvent:FireClient(player, ("%s  +%d coins · +%d XP"):format(reason, coins, xp), "Reward")
 	local levelAfter = levelForXP(profile.XP)
 	if levelAfter > levelBefore then
-		ToastEvent:FireClient(player, ("升級！你現在是 Lv.%d"):format(levelAfter), "LevelUp")
+		ToastEvent:FireClient(player, ("Level up! You're now Lv.%d"):format(levelAfter), "LevelUp")
 	end
 end
 
@@ -233,7 +233,7 @@ local function saveProfile(player: Player)
 	end)
 end
 
--- ===== 玩家 =====
+-- ===== Players =====
 local function teleportPlayer(player: Player, cf: CFrame)
 	local character = player.Character
 	local root = character and character:FindFirstChild("HumanoidRootPart")
@@ -267,7 +267,7 @@ local function onPlayerAdded(player: Player)
 	coins.Name = "Coins"
 	coins.Value = profile.Coins
 	coins.Parent = leaderstats
-	-- 重生後確保人在正確區域（大廳/地圖），防出生點切換競態
+	-- After respawn, keep the player in the correct area (lobby/map); guards against spawn-switch races
 	player.CharacterAdded:Connect(function(character)
 		task.defer(function()
 			local root = character:FindFirstChild("HumanoidRootPart")
@@ -305,7 +305,7 @@ for _, player in Players:GetPlayers() do
 	task.spawn(onPlayerAdded, player)
 end
 
--- ===== 塔 =====
+-- ===== Towers =====
 local function towerStats(tower)
 	return GameData.Towers[tower.Type].Levels[tower.Level]
 end
@@ -446,7 +446,7 @@ SetTargetMode.OnServerEvent:Connect(function(player: Player, id: any, mode: any)
 	end
 end)
 
--- ===== 敵人 =====
+-- ===== Enemies =====
 local function makeHealthBar(model: Model, scale: number, isBoss: boolean)
 	local anchor = Instance.new("Part")
 	anchor.Name = "BarAnchor"
@@ -550,7 +550,7 @@ local function damageEnemy(enemy, amount: number, sourcePlayer: Player?, isCrit:
 		if phase > (enemy.Phase or 0) then
 			enemy.Phase = phase
 			enemy.Speed = enemy.Def.Speed * (1 + phase * 0.22)
-			local lines = { "叉子限量！", "全部沒收！", "這是最後通牒！" }
+			local lines = { "Forks are rationed!", "Everything confiscated!", "This is your final warning!" }
 			FxEvent:FireAllClients("BossLine", lines[phase])
 			playSound(workspace, SOUNDS.BossDie, 0.7, 1.4)
 		end
@@ -581,7 +581,7 @@ local function damageEnemy(enemy, amount: number, sourcePlayer: Player?, isCrit:
 	end
 end
 
--- ===== 投射物 =====
+-- ===== Projectiles =====
 local projectiles = {}
 local function fireProjectile(tower, target, stats, buffs)
 	local muzzle = tower.Model and tower.Model:FindFirstChild("Muzzle", true)
@@ -595,7 +595,7 @@ local function fireProjectile(tower, target, stats, buffs)
 	proj.CastShadow = false
 	local kind = tower.Type
 	if kind == "Launcher" then
-		-- 旋轉小蘋果
+		-- Spinning mini apple
 		proj.Shape = Enum.PartType.Ball
 		proj.Size = Vector3.new(0.85, 0.85, 0.85)
 		proj.Color = Color3.fromRGB(226, 48, 48)
@@ -618,7 +618,7 @@ local function fireProjectile(tower, target, stats, buffs)
 	end
 	proj.CFrame = CFrame.new(from)
 	proj.Parent = fxFolder
-	-- 拖尾
+	-- Trail
 	local a0 = Instance.new("Attachment")
 	a0.Position = Vector3.new(0, 0.3, 0)
 	a0.Parent = proj
@@ -638,7 +638,7 @@ local function fireProjectile(tower, target, stats, buffs)
 		Stats = stats, DamageBuff = buffs.Damage, Spin = math.random() * 6,
 		LastPos = target.Pos,
 	})
-	-- 開火音效 + 後座（塔身微縮放用 Pivot 抖動代替）
+	-- Firing sound + recoil (pivot jitter instead of scaling the tower body)
 	local soundId = kind == "Sniper" and SOUNDS.Sniper or kind == "Ladle" and SOUNDS.Splash or SOUNDS.Shoot
 	playSound(proj, soundId, kind == "Sniper" and 0.5 or 0.32, kind == "Freezer" and 1.5 or 1)
 	FxEvent:FireAllClients("MuzzleFlash", from, kind)
@@ -673,14 +673,14 @@ local function impactProjectile(p)
 	p.Part:Destroy()
 end
 
--- ===== 波次 =====
+-- ===== Waves =====
 local function endWave()
 	state.Phase = "Lobby"
 	local reward = GameData.WaveReward(state.Wave)
 	local perfect = state.LeaksThisWave == 0
 	for player in playerCash do
 		local income = reward + (perfect and 30 or 0)
-		-- 利息：存錢有回報（上限 60），讓「現在升級還是存錢」成為真決策
+		-- Interest: saving pays (cap 60), making "upgrade now or save" a real decision
 		income += math.min(60, math.floor((playerCash[player] or 0) * 0.05))
 		for _, t in towers do
 			if t.Owner == player and t.Type == "TrayStacker" then
@@ -705,7 +705,7 @@ local function endWave()
 					profile.Games += 1
 					awardMeta(player,
 						math.floor((80 + state.MaxWave * 4) * difficultyMult()),
-						math.floor(150 * difficultyMult()), "勝利獎勵")
+						math.floor(150 * difficultyMult()), "Victory reward")
 					saveProfile(player)
 				end
 			end
@@ -796,7 +796,7 @@ end
 
 StartMatchEvent.OnServerEvent:Connect(function(player: Player, difficulty: any, maxWave: any)
 	if state.InMatch and state.Phase ~= "Victory" and state.Phase ~= "Defeat" then
-		ToastEvent:FireClient(player, "比賽進行中，等這場打完再開新局！", "Info")
+		ToastEvent:FireClient(player, "Match in progress — finish this one before starting another!", "Info")
 		return
 	end
 	resetMatch()
@@ -810,7 +810,7 @@ StartMatchEvent.OnServerEvent:Connect(function(player: Player, difficulty: any, 
 		teleportPlayer(p, MAP_SPAWN_CF + Vector3.new(offset % 3 * 4 - 4, 0, math.floor(offset / 3) * 4))
 		offset += 1
 		ToastEvent:FireClient(p, state.Difficulty == "Hard"
-			and "困難模式開打！敵人更硬，獎勵更高。" or "比賽開始！放塔，守住叉子金庫！", "Info")
+			and "Hard mode! Tougher enemies, bigger rewards." or "Match started! Place your towers and defend the Fork Vault!", "Info")
 	end
 	broadcastState()
 end)
@@ -841,7 +841,7 @@ RequestSyncEvent.OnServerEvent:Connect(function(player: Player)
 	broadcastState()
 end)
 
--- 墜落救援：任何人掉到 Y=-20 以下就撈回所屬區域（雙保險，正常有安全地板）
+-- Fall rescue: anyone below Y=-20 gets fished back to their area (belt-and-suspenders; the safety floor normally catches them)
 task.spawn(function()
 	while true do
 		task.wait(0.5)
@@ -850,13 +850,13 @@ task.spawn(function()
 			local root = character and character:FindFirstChild("HumanoidRootPart")
 			if root and root.Position.Y < -20 then
 				teleportPlayer(player, playerLocation[player] == "Match" and MAP_SPAWN_CF or LOBBY_SPAWN_CF)
-				ToastEvent:FireClient(player, "被食堂阿姨撈回來了！", "Info")
+				ToastEvent:FireClient(player, "Lunch Lady Mei fished you back!", "Info")
 			end
 		end
 	end
 end)
 
--- 自動存檔 + 關服存檔
+-- Autosave + save on shutdown
 task.spawn(function()
 	while true do
 		task.wait(120)
@@ -871,7 +871,7 @@ game:BindToClose(function()
 	end
 end)
 
--- ===== 主迴圈 =====
+-- ===== Main loop =====
 local function bellBuffsFor(tower)
 	local fireRate, damage = 0, 0
 	for _, t in towers do
@@ -892,7 +892,7 @@ RunService.Heartbeat:Connect(function(dt)
 	accumulator += dt
 	local now = os.clock()
 
-	-- 敵人移動 + 走路動畫
+	-- Enemy movement + walk animation
 	for _, enemy in table.clone(enemies) do
 		if enemy.Dead then
 			continue
@@ -904,7 +904,7 @@ RunService.Heartbeat:Connect(function(dt)
 		enemy.Dist += enemy.Speed * slow * dt
 		enemy.WalkPhase += dt * enemy.Speed * 1.55
 		if enemy.Dist >= pathTotal then
-			-- 攻入金庫
+			-- Breached the vault
 			state.Lives -= enemy.Def.Damage
 			state.LeaksThisWave += 1
 			FxEvent:FireAllClients("VaultHit", enemy.Def.Damage)
@@ -921,7 +921,7 @@ RunService.Heartbeat:Connect(function(dt)
 							profile.Games += 1
 							awardMeta(player,
 								math.floor((15 + state.Wave * 2) * difficultyMult()),
-								math.floor((20 + state.Wave * 4) * difficultyMult()), "奮戰獎勵")
+								math.floor((20 + state.Wave * 4) * difficultyMult()), "Hard-fought reward")
 							saveProfile(player)
 						end
 					end
@@ -937,7 +937,7 @@ RunService.Heartbeat:Connect(function(dt)
 		enemy.Pos = Vector3.new(pos.X, enemy.FlyY + bob, pos.Z)
 		local yaw = math.atan2(dir.X, dir.Z)
 		local rootCF = CFrame.new(enemy.Pos) * CFrame.Angles(0, yaw, 0)
-		-- 以模型 Pivot 移動，再擺動腿/臂（相對原始 CFrame）
+		-- Move via the model pivot, then swing legs/arms (relative to the original CFrame)
 		local model = enemy.Model
 		if model then
 			local oldPivot = model:GetPivot()
@@ -967,7 +967,7 @@ RunService.Heartbeat:Connect(function(dt)
 				end
 			end
 		end
-		-- 副校長擴音器暈塔
+		-- Vice Principal megaphone stuns towers
 		if enemy.Def.StunAura then
 			enemy.StunCd -= dt
 			if enemy.StunCd <= 0 then
@@ -982,7 +982,7 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 
-	-- 塔索敵與開火
+	-- Tower targeting & firing
 	for _, tower in towers do
 		local stats = towerStats(tower)
 		if not stats.Damage then
@@ -1018,7 +1018,7 @@ RunService.Heartbeat:Connect(function(dt)
 			end
 		end
 		if best then
-			-- 塔身轉向目標
+			-- Tower turns toward its target
 			local targetYaw = math.atan2(best.Pos.X - tower.Pos.X, best.Pos.Z - tower.Pos.Z)
 			local diff = (targetYaw - tower.Yaw + math.pi) % (math.pi * 2) - math.pi
 			tower.Yaw += diff * math.min(1, dt * 10)
@@ -1033,7 +1033,7 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 
-	-- 投射物飛行（追蹤）
+	-- Projectile flight (homing)
 	for i = #projectiles, 1, -1 do
 		local p = projectiles[i]
 		local target = p.Target
@@ -1053,12 +1053,12 @@ RunService.Heartbeat:Connect(function(dt)
 		end
 	end
 
-	-- 波次結束判定
+	-- Wave-end check
 	if state.Phase == "Wave" and not state.Spawning and #enemies == 0 then
 		endWave()
 	end
 
-	-- 定期廣播（現金/敵數同步）
+	-- Periodic broadcast (cash/enemy-count sync)
 	if accumulator > 0.5 then
 		accumulator = 0
 		broadcastState()

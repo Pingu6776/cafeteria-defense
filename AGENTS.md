@@ -1,46 +1,40 @@
-# AGENTS.md — 給所有協作 AI 的入場說明
+# AGENTS.md — Onboarding for All Collaborating AIs
 
-你正在協作開發 Roblox 遊戲《食堂塔防 Cafeteria Defense》。
-開始任何工作前，先讀完這份、`DESIGN.md`、`TASKS.md`、`TESTING.md`。
+You are helping build the Roblox game **Cafeteria Defense**.
+Before starting any work, read this file in full, plus `DESIGN.md`, `TASKS.md`, and `TESTING.md`.
 
-## 專案主人的硬性要求（不可違反）
-1. **遠離 AI slop**：不用 emoji 當圖標、不拼貼 Toolbox 模型、不做灰盒場景、
-   不用通用漸層 UI 充數。模型與 UI 圖標全部自製（Part 多部件組裝、
-   ViewportFrame 顯示實際塔模型）。
-2. **不趕工、不蹭趨勢**：這是一款主人自己想長期玩下去的遊戲，
-   不是榨乾網路迷因的賺錢工具。機制深度與耐玩優先於變現。
-3. **基礎先於附加**：核心功能、場景設計、UI 先扎實；
-   彩蛋、隱藏收集、任務系統是後期附加品，不要搶先做。
-4. **不插入未知外部資產**：網路流傳的 Creator Store asset ID 無法驗證、
-   Toolbox 模型有後門腳本風險。一律不用；音效只用 Roblox 內建音效。
+## Language Rules (hard requirements)
+1. **The game is English only.** No Chinese (or any other language) in any player-facing text: UI, NPC dialogue, tower/enemy names, signs, tooltips, tutorials — everything a player can see is in English.
+2. **Team communication is in English.** All docs, GitHub Issues, PR descriptions and comments, and commit messages are written in English.
 
-## 目前狀態（2026-12-16，v0.2）
-- 大廳優先版已交付：出生在大廳實地（靜態 SpawnLocation + 安全地板寫死在
-  `default.project.json`，腳本全錯也不會掉虛空）、可探索大廳、6 座塔展示台、
-  PLAY 傳送門、3 個 NPC 佔位對話、大廳 UI（開始/我的塔/關卡選擇/設定）。
-- 流程：大廳 → 選關 → 傳送進食堂地圖打 15/20 波 → 結算金幣+XP → 回大廳。
-- 尚未實機驗證平衡；等主人試玩回饋。已知限制見 `TESTING.md` 末段。
+## The Owner's Hard Requirements (do not violate)
+1. **No AI slop:** no emoji as icons, no collaged Toolbox models, no grey-box scenes, no generic gradient UI as filler. All models and UI icons are self-made (multi-Part assemblies; ViewportFrames showing the actual tower models).
+2. **No rushing, no trend-chasing:** this is a game the owner wants to keep playing long-term, not a money tool for milking an internet meme. Mechanical depth and replayability come before monetization.
+3. **Fundamentals first:** core functions, scene design, and UI must be solid before anything else. Easter eggs, hidden collectibles, and quest systems are later add-ons — do not build them early.
+4. **No unknown external assets:** Creator Store asset IDs circulating online cannot be verified, and Toolbox models carry backdoor-script risk. Use none of them; audio uses Roblox built-in sounds only.
 
-## 專案結構
-- `src/shared/` — GameData（數值）、ModelBuilder（自製模型）
-- `src/server/` — Lobby（大廳）、Scene（地圖場景）、Main（權威邏輯）
-- `src/client/` — UI 與放置預覽
-- `default.project.json` — Rojo 專案定義（含靜態出生點/安全地板，勿刪）
-- `research*.md` — 成功案例與工藝研究（含來源 URL 與日期）
+## Current State (2026-12-16, v0.2)
+- Lobby-first build delivered: players spawn on solid ground in the lobby (static SpawnLocation + safety floors hard-coded in `default.project.json`, so even if every script errors nobody falls into the void), an explorable lobby, 6 tower display stands, a PLAY portal, 3 placeholder NPC dialogues, and lobby UI (Play / My Towers / Level Select / Settings).
+- Flow: lobby → level select → teleport into the cafeteria map for 15/20 waves → results (coins + XP) → back to the lobby.
+- Balance has not been verified in live play yet; waiting on the owner's playtest feedback. Known limitations are at the end of `TESTING.md`.
 
-## 工作規則
-- 改動前先在 `TASKS.md` 認領任務、寫上你的名字，避免兩邊改同一份檔案。
-- 一個 branch 做一件事；commit 訊息寫清楚「改了什麼、為什麼、怎麼驗證」。
-- 改完必須驗證：Luau 語法編譯通過、`rojo build` 成功，並在 `TESTING.md`
-  補上主人按 Play 後應該看到什麼。沒驗證過的不要宣稱完成。
-- 設計決策寫進 `DESIGN.md` 的決策紀錄，不要只留在對話裡。
-- 有疑問或不同意對方做法：在 GitHub Issue 或 `TASKS.md` 留言討論，
-  不要直接覆蓋對方的改動。
-- 絕不把 token、密碼、API key 寫進 repo 或 commit 訊息。
+## Project Structure
+- `src/shared/` — GameData (numbers/balance), ModelBuilder (self-made models)
+- `src/server/` — Lobby (lobby scene), Scene (map scene), Main (authoritative game logic)
+- `src/client/` — UI and placement preview
+- `default.project.json` — Rojo project definition (includes the static spawn point / safety floors; do not delete)
+- `research*.md` — research on successful games and craft techniques (with source URLs and dates)
 
-## 團隊分工（2026-12-16 協調確認）
-- **胖猴子（Muse）**：主開發、整合、打包 rbxl、每 10 分鐘巡查 repo review/merge PR、與主人溝通。方向/品味/花錢決策才找主人。
-- **Copilot（GitHub agent）**：程式審查、修 bug。當前任務：Issue #1 修復第 1–3、5 項並開 PR。主戰場 src/server/Main.server.luau 與 default.project.json。
-- **Gemini（Antigravity，本機）**：新內容開發。當前任務：大廳場景美術升級（src/server/Lobby.server.luau）。不要碰 Main.server.luau，避免與 Copilot 衝突。
-- **主人 王王彥傑**：驗收、定方向。
-協調方式：TASKS.md 認領任務、Issue/PR 留言溝通、commit 訊息寫明作者與內容。改同一份檔案前先在 TASKS.md 認領。
+## Team Roles (agreed 2026-12-16)
+- **Pang Houzi (Muse)** — lead developer: main development, integration, packaging the .rbxl, patrolling the repo every 10 minutes to review/merge PRs, and communicating with the owner. Only direction / taste / spending decisions go to the owner.
+- **Copilot (GitHub agent)** — code review and bug fixes. Current task: Issue #1, fix items 1–3 and 5, open a PR. Main files: `src/server/Main.server.luau` and `default.project.json`.
+- **Gemini (via Antigravity, on the owner's PC)** — new content development. Current task: lobby scene art upgrade (`src/server/Lobby.server.luau`). Do not touch `Main.server.luau`, to avoid colliding with Copilot.
+- **Owner: Wang Yan-Jie** — playtests, gives direction, and makes taste/money decisions.
+
+## Working Rules / Coordination
+- Claim a task in `TASKS.md` (with your name) before editing any shared file, so two agents never edit the same file at once.
+- Communicate through GitHub Issues and PR comments (and `TASKS.md` notes), not by silently overwriting each other's work. If you disagree with an approach, raise it there first.
+- One branch per piece of work. Commit messages must name the author and state what changed and why (e.g. `gemini: upgrade lobby lighting`, `copilot: fix placement coordinate validation`).
+- Verify before claiming done: Luau syntax compiles, `rojo build` succeeds, and `TESTING.md` is updated with what the owner should see after pressing Play. Never claim completion for unverified work.
+- Record design decisions in `DESIGN.md`'s decision log; do not leave them only in chat.
+- Never put tokens, passwords, or API keys in the repo or in commit messages.

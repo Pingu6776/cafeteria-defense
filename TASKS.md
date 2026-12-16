@@ -1,30 +1,31 @@
-# TASKS.md — 任務看板
+# TASKS.md — Task Board
 
-認領任務時把狀態改成「進行中（你的名字）」；做完改「待驗收」並寫驗證方式。
-主人試玩確認後才算「完成」。
+To claim a task, change its status to "In progress (your name)"; when done, mark it "Awaiting review" and note how it was verified.
+A task only counts as "Done" after the owner confirms it in playtest.
 
-## 等主人回饋（阻塞中）
-- [ ] v0.2 大廳試玩驗收：出生、大廳場景、UI、選關進圖流程（見 TESTING.md）
-- [x] GitHub 協作上線：Copilot + Gemini(Antigravity) 已加入，胖猴子每 10 分鐘巡查整合（2026-12-16）
+## Waiting on Owner Feedback (blocked)
+- [ ] v0.2 lobby playtest: spawn, lobby scene, UI, level-select-to-map flow (see TESTING.md)
+- [x] GitHub collaboration is live: Copilot + Gemini (Antigravity) have joined; Pang Houzi (Muse) patrols and integrates every 10 minutes (2026-12-16)
 
-## 進行中
-- [ ] Copilot：Issue #1 修復第 1–3、5 項並開 PR（Main.server.luau、default.project.json）
-- [ ] Gemini：大廳場景美術升級（Lobby.server.luau，不碰 Main.server.luau）
-- [ ] 胖猴子：巡查 review/merge、打包新版、等主人 v0.2 驗收回饋
+## In Progress
+- [ ] Copilot: Issue #1 fixes for items 1–3 and 5, open a PR (Main.server.luau, default.project.json)
+- [ ] Gemini: lobby scene art upgrade (Lobby.server.luau; do not touch Main.server.luau)
+- [ ] Pang Houzi (Muse): repo patrol, PR review/merge, packaging new builds, waiting on owner's v0.2 playtest feedback
+- [x] English conversion: all repo docs and player-facing game text converted to English (2026-12-16)
 
-## 下一步候選（主人點頭才開工）
-- [ ] 依試玩回饋修大廳/UI/手感問題
-- [ ] 平衡實測：15/20 波難度曲線、可負擔 DPS vs 波次血量
-- [ ] 金幣用途：塔解鎖/購買系統（目前全部已擁有）
-- [ ] 音樂加入（設定開關已先記偏好）
-- [ ] 多人分房/配對（目前同伺服器共用一場）
+## Next Candidates (start only with owner's go-ahead)
+- [ ] Fix lobby/UI/game-feel issues from playtest feedback
+- [ ] Balance playtesting: 15/20-wave difficulty curve, affordable DPS vs. wave HP
+- [ ] A use for coins: tower unlock/purchase system (everything is owned by default right now)
+- [ ] Add music (the settings toggle already records the preference)
+- [ ] Multiplayer rooms/matchmaking (currently one shared match per server)
 
-## 後期附加（基礎扎實後）
-- [ ] 任務系統與任務 NPC 劇情
-- [ ] 隱藏彩蛋塔、收集品、秘密角落
-- [ ] 第二張地圖（體育館/圖書館）、每日修飾詞、無盡模式排行榜
-- [ ] 塔皮膚（自製配件）
+## Later Add-ons (after fundamentals are solid)
+- [ ] Quest system and quest NPC storylines
+- [ ] Hidden easter-egg towers, collectibles, secret corners
+- [ ] Second map (gym / library), daily modifiers, endless-mode leaderboard
+- [ ] Tower skins (self-made accessories)
 
-## 完成
-- [x] v0.1 核心塔防（6 塔、8 敵、20 波）— 2026-12-16
-- [x] v0.2 大廳優先版 + 修掉虛空 bug + 大廳 UI — 2026-12-16，待主人驗收
+## Done
+- [x] v0.1 core tower defense (6 towers, 8 enemies, 20 waves) — 2026-12-16
+- [x] v0.2 lobby-first build + void bug fixed + lobby UI — 2026-12-16, awaiting owner playtest

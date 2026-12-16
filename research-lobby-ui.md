@@ -1,3 +1,5 @@
+> **Internal research notes (2026-12-16).** Lobby and UI patterns from Tower Defense Simulator (physical lobby, tower statues, edge HUD, inventory/inspect flow, level select) and how they were applied to the Cafeteria Defense v0.2 lobby. The body below is kept as originally written.
+
 # Lobby & UI research (2026-12-16)
 
 Sources: TDS official wiki https://tds.wiki/w/Gameplay ; https://www.towerdefensesimulator-wiki.wiki/guides/first-match/ ; https://tds.fandom.com/wiki/How_to_Play

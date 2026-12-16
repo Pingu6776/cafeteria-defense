@@ -1,5 +1,5 @@
--- Scene.server.luau — 食堂場景建造（純 Part 自建）
--- 豐富度配方：剪影→邊飾→小色盤→棋盤地板→邊緣道具講故事→地標（巨型蘋果叉子雕像）
+-- Scene.server.luau — cafeteria scene build (hand-built entirely from Parts)
+-- Richness recipe: silhouette → trim → small palette → checkerboard floor → edge props that tell a story → landmark (giant apple-fork statue)
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Lighting = game:GetService("Lighting")
@@ -35,7 +35,7 @@ local function noShadow(p: Part): Part
 	return p
 end
 
--- ===== 燈光與氛圍 =====
+-- ===== Lighting & atmosphere =====
 Lighting.Technology = Enum.Technology.Future
 Lighting.ClockTime = 15.2
 Lighting.Brightness = 2.6
@@ -73,7 +73,7 @@ sunRays.Intensity = 0.04
 sunRays.Spread = 0.7
 sunRays.Parent = Lighting
 
--- ===== 地板：棋盤格磁磚 =====
+-- ===== Floor: checkerboard tiles =====
 box("FloorBase", 132, 2, 92, 0, -0.88, 0, Color3.fromRGB(120, 116, 110), Enum.Material.Concrete)
 for gx = -15, 15 do
 	for gz = -10, 10 do
@@ -85,7 +85,7 @@ for gx = -15, 15 do
 	end
 end
 
--- ===== 路徑：紅地毯 + 金邊 + 方向箭頭 =====
+-- ===== Path: red carpet + gold trim + direction arrows =====
 local pts = GameData.PathPoints
 for i = 1, #pts - 1 do
 	local a, b = pts[i], pts[i + 1]
@@ -95,7 +95,7 @@ for i = 1, #pts - 1 do
 	local sx = horizontal and len + 7 or 7
 	local sz = horizontal and 7 or len + 7
 	noShadow(box("PathCarpet", sx, 0.3, sz, mid.X, 0.2, mid.Z, Color3.fromRGB(168, 44, 48), Enum.Material.Fabric))
-	-- 金邊條
+	-- Gold trim strips
 	if horizontal then
 		noShadow(box("PathTrim", sx, 0.34, 0.45, mid.X, 0.22, mid.Z - 3.3, GOLD, Enum.Material.Metal))
 		noShadow(box("PathTrim", sx, 0.34, 0.45, mid.X, 0.22, mid.Z + 3.3, GOLD, Enum.Material.Metal))
@@ -103,7 +103,7 @@ for i = 1, #pts - 1 do
 		noShadow(box("PathTrim", 0.45, 0.34, sz, mid.X - 3.3, 0.22, mid.Z, GOLD, Enum.Material.Metal))
 		noShadow(box("PathTrim", 0.45, 0.34, sz, mid.X + 3.3, 0.22, mid.Z, GOLD, Enum.Material.Metal))
 	end
-	-- 箭頭（楔形）
+	-- Arrows (wedges)
 	local dir = (b - a).Unit
 	local steps = math.floor(len / 12)
 	for s = 1, steps do
@@ -116,11 +116,11 @@ for i = 1, #pts - 1 do
 	end
 end
 
--- ===== 牆壁：奶油牆 + 青綠牆裙 + 踢腳 + 簷口 =====
+-- ===== Walls: cream wall + teal wainscot + skirting + cornice =====
 local WALL_H = 17
 local function wallRun(name, sx, sz, x, z)
 	box(name, sx, WALL_H, sz, x, WALL_H / 2, z, CREAM_WALL)
-	-- 牆裙（下段青綠磁磚）
+	-- Wainscot (lower teal tile band)
 	local inward = 0.55
 	if sx > sz then
 		local iz = z > 0 and z - inward or z + inward
@@ -139,12 +139,12 @@ end
 wallRun("WallNorth", 132, 2, 0, -44)
 wallRun("WallSouth", 132, 2, 0, 44)
 wallRun("WallEast", 2, 92, 64, 0)
--- 西牆留入口門洞（z=-26 處寬 10）
+-- West wall leaves an entrance doorway (10 wide at z=-26)
 wallRun("WallWestA", 2, 26, -64, -33)
 wallRun("WallWestB", 2, 58, -64, 15)
 box("DoorLintel", 2, 7, 12, -64, 13.5, -26, CREAM_WALL)
 
--- 入口雙開門（敞開）+ 門框 + 招牌
+-- Entrance double doors (open) + frame + sign
 for _, side in { -1, 1 } do
 	local door = box("EntranceDoor", 0.35, 9.5, 4.6, -62.5, 4.75, -26 + side * 4.6, TEAL_DARK, Enum.Material.Wood, side * 38)
 	door.CanCollide = true
@@ -176,14 +176,14 @@ local function signBoard(name, sx, sy, x, y, z, ry, bg, text, textColor, textSiz
 	return board
 end
 
-signBoard("EntranceSign", 15, 3.2, -62.6, 12.3, -26, 90, RED, "食堂 CAFETERIA", Color3.fromRGB(255, 240, 210))
-signBoard("ForkLimitSign", 17, 3.4, 0, 13.6, -42.6, 0, CHARCOAL, "校長公告：每人限帶一支叉子！", Color3.fromRGB(255, 215, 90))
+signBoard("EntranceSign", 15, 3.2, -62.6, 12.3, -26, 90, RED, "CAFETERIA", Color3.fromRGB(255, 240, 210))
+signBoard("ForkLimitSign", 17, 3.4, 0, 13.6, -42.6, 0, CHARCOAL, "Principal's notice: One fork per person!", Color3.fromRGB(255, 215, 90))
 signBoard("MenuBoard", 15, 6.5, -34, 10.5, -42.6, 0, Color3.fromRGB(44, 66, 58),
-	"今日菜單\n蘋果叉子 … 免費\n熱湯 … 免費\n第二支叉子 … 沒收", Color3.fromRGB(235, 245, 235))
+	"TODAY\'S MENU\nApple fork … Free\nHot soup … Free\nSecond fork … Confiscated", Color3.fromRGB(235, 245, 235))
 signBoard("MenuBoard2", 15, 6.5, 34, 10.5, 42.6, 180, Color3.fromRGB(44, 66, 58),
-	"F 學生是發明家\nF STUDENTS\nARE INVENTORS", Color3.fromRGB(255, 225, 150))
+	"REMEMBER:\nF STUDENTS\nARE INVENTORS", Color3.fromRGB(255, 225, 150))
 
--- ===== 窗戶（北牆高窗 + 窗框 + 假光束） =====
+-- ===== Windows (north-wall clerestory + frames + fake light shafts) =====
 for i = -2, 2 do
 	local x = i * 24
 	local glass = box("Window", 13, 6.5, 0.35, x, 11.5, -42.8, Color3.fromRGB(190, 230, 250), Enum.Material.Glass)
@@ -203,7 +203,7 @@ for i = -2, 2 do
 	end
 end
 
--- ===== 天花板樑 + 吊燈 =====
+-- ===== Ceiling beams + pendant lamps =====
 for i = -2, 2 do
 	box("CeilingBeam", 128, 1.4, 1.8, 0, WALL_H - 0.2, i * 18, WOOD_DARK, Enum.Material.Wood)
 end
@@ -233,35 +233,35 @@ for idx, pos in lampPositions do
 	end
 end
 
--- ===== 供餐櫃檯（高台區） =====
+-- ===== Serving counters (high-ground zones) =====
 for _, zone in GameData.HillZones do
 	local cx = (zone.MinX + zone.MaxX) / 2
 	local cz = (zone.MinZ + zone.MaxZ) / 2
 	local w = zone.MaxX - zone.MinX + 4
-	-- 櫃身 + 不鏽鋼檯面（頂面 = Hill TopY）
+	-- Counter body + stainless top (top surface = Hill TopY)
 	box("CounterBody", w, zone.TopY - 0.5, 5.4, cx, (zone.TopY - 0.5) / 2, cz, TEAL_DARK, Enum.Material.Metal)
 	box("CounterTop", w + 1, 0.5, 6.2, cx, zone.TopY - 0.25, cz, SILVER, Enum.Material.Metal)
 	noShadow(box("CounterStripe", w, 0.5, 0.3, cx, 1.1, cz + (cz < 0 and 2.85 or -2.85), GOLD, Enum.Material.Metal))
-	-- 食物保溫槽（發光湯面）+ 餐盤疊
+	-- Food warming wells (glowing soup surface) + tray stacks
 	for i = -2, 2 do
 		local fx = cx + i * 10
 		box("FoodWell", 6.5, 0.4, 3.6, fx, zone.TopY + 0.05, cz + (cz < 0 and 1.6 or -1.6), CHARCOAL, Enum.Material.Metal)
 		noShadow(box("FoodSurface", 5.9, 0.25, 3.0, fx, zone.TopY + 0.28, cz + (cz < 0 and 1.6 or -1.6),
 			i % 2 == 0 and Color3.fromRGB(255, 150, 60) or Color3.fromRGB(120, 200, 110), Enum.Material.Neon))
 	end
-	-- 玻璃防噴罩（兩端立柱 + 斜玻璃）
+	-- Glass sneeze guard (end posts + slanted glass)
 	for _, sx in { -w / 2 + 1, w / 2 - 1 } do
 		box("SneezePost", 0.35, 3.4, 0.35, cx + sx, zone.TopY + 1.7, cz, SILVER, Enum.Material.Metal)
 	end
 	local guard = box("SneezeGuard", w - 2, 3.0, 0.18, cx, zone.TopY + 2.2, cz, Color3.fromRGB(200, 235, 250), Enum.Material.Glass)
 	guard.Transparency = 0.55
 	noShadow(guard)
-	-- 櫃檯標示牌
+	-- Counter sign
 	signBoard("CounterSign", 13, 2.2, cx, zone.TopY + 4.6, cz, cz < 0 and 0 or 180,
-		RED, "供餐區 · 狙擊高台", Color3.fromRGB(255, 240, 210))
+		RED, "SERVING AREA · SNIPER HIGH GROUND", Color3.fromRGB(255, 240, 210))
 end
 
--- ===== 餐桌群（裝飾 + 阻擋區） =====
+-- ===== Dining table clusters (decor + blocked zones) =====
 local function diningTable(cx, cz, ry)
 	local g = Instance.new("Model")
 	g.Name = "DiningTable"
@@ -280,7 +280,7 @@ local function diningTable(cx, cz, ry)
 			P(g, "BenchLeg", Vector3.new(0.4, 1.6, 1.2), base * CFrame.new(sx, 0.8, sz), CHARCOAL, Enum.Material.Metal)
 		end
 	end
-	-- 桌上餐盤、牛奶盒、蘋果
+	-- Trays, milk cartons and apples on the tables
 	for i = -1, 1 do
 		local px = i * 2.8
 		P(g, "Tray", Vector3.new(1.9, 0.14, 1.4), base * CFrame.new(px, 3.2, (i % 2) * 1.6 - 0.8), Color3.fromRGB(240, 120, 60))
@@ -289,7 +289,7 @@ local function diningTable(cx, cz, ry)
 		P(g, "MilkBox", Vector3.new(0.62, 0.95, 0.62), base * CFrame.new(px + 0.55, 3.75, (i % 2) * 1.6 - 0.8), Color3.fromRGB(250, 243, 228))
 		P(g, "MilkStripe", Vector3.new(0.66, 0.32, 0.66), base * CFrame.new(px + 0.55, 3.5, (i % 2) * 1.6 - 0.8), Color3.fromRGB(90, 170, 240))
 	end
-	-- 桌上小叉子（玩家留下的證據）
+	-- Little fork on the table (evidence a player left behind)
 	ModelBuilder.Fork(g, base * CFrame.new(1.4, 3.3, 0.9) * CFrame.Angles(math.rad(90), 0, math.rad(35)), 0.55, SILVER)
 	return g
 end
@@ -299,7 +299,7 @@ diningTable(49, -8, 90)
 diningTable(49, 8, 90)
 diningTable(0, 0, 0)
 
--- ===== 中央地標：巨型蘋果叉子雕像 =====
+-- ===== Center landmark: giant apple-fork statue =====
 do
 	local g = Instance.new("Model")
 	g.Name = "AppleForkStatue"
@@ -339,7 +339,7 @@ do
 	light.Parent = anchor
 end
 
--- ===== 叉子金庫（防守核心，路徑終點） =====
+-- ===== Fork Vault (defense core, end of the path) =====
 do
 	local g = Instance.new("Model")
 	g.Name = "ForkVault"
@@ -347,11 +347,11 @@ do
 	local vx, vz = 54, 26
 	P(g, "VaultBody", Vector3.new(9, 11, 11), CFrame.new(vx, 5.5, vz), Color3.fromRGB(74, 78, 92), Enum.Material.Metal)
 	P(g, "VaultRoof", Vector3.new(10, 1.2, 12), CFrame.new(vx, 11.6, vz), CHARCOAL, Enum.Material.Metal)
-	-- 圓形金庫門（朝 -X 面向路徑）
+	-- Round vault door (faces -X toward the path)
 	local door = P(g, "VaultDoor", Vector3.new(1.1, 7.6, 7.6), CFrame.new(vx - 4.6, 5.2, vz), SILVER, Enum.Material.Metal, Enum.PartType.Cylinder)
 	door.CastShadow = true
 	P(g, "VaultDoorRing", Vector3.new(0.7, 6.2, 6.2), CFrame.new(vx - 5.2, 5.2, vz), GOLD, Enum.Material.Metal, Enum.PartType.Cylinder)
-	-- 轉輪把手
+	-- Wheel handle
 	P(g, "VaultWheel", Vector3.new(0.5, 3.4, 3.4), CFrame.new(vx - 5.8, 5.2, vz), CHARCOAL, Enum.Material.Metal, Enum.PartType.Cylinder)
 	for i = 0, 3 do
 		local a = math.rad(i * 90 + 45)
@@ -359,21 +359,21 @@ do
 			CFrame.new(vx - 5.85, 5.2, vz) * CFrame.Angles(a, 0, 0), GOLD, Enum.Material.Metal)
 	end
 	P(g, "VaultHub", Vector3.new(0.9, 0.9, 0.9), CFrame.new(vx - 5.9, 5.2, vz), GOLD, Enum.Material.Metal, Enum.PartType.Ball)
-	-- 門上金叉子浮雕 + 霓虹邊條
+	-- Gold fork relief on the door + neon trim strips
 	ModelBuilder.Fork(g, CFrame.new(vx - 6.1, 8.6, vz) * CFrame.Angles(0, math.rad(-90), 0), 1.0, GOLD)
 	for _, sz in { -5.2, 5.2 } do
 		local strip = P(g, "VaultNeon", Vector3.new(0.3, 10.6, 0.3), CFrame.new(vx - 4.4, 5.5, vz + sz), Color3.fromRGB(90, 255, 170), Enum.Material.Neon)
 		strip.CastShadow = false
 	end
-	signBoard("VaultSign", 11, 2.6, vx - 1, 13.6, vz, -90, CHARCOAL, "叉子金庫 FORK VAULT", GOLD)
+	signBoard("VaultSign", 11, 2.6, vx - 1, 13.6, vz, -90, CHARCOAL, "FORK VAULT", GOLD)
 end
 
--- ===== 廚房角（東側）：爐灶、大鍋、貨架、冰箱 =====
+-- ===== Kitchen corner (east): stoves, big pots, shelves, fridge =====
 do
 	local g = Instance.new("Model")
 	g.Name = "Kitchen"
 	g.Parent = scene
-	-- 爐灶排
+	-- Stove row
 	for i = 0, 2 do
 		local z = -12 + i * 9
 		P(g, "Stove", Vector3.new(4.5, 3.4, 6.5), CFrame.new(59.5, 1.7, z), SILVER, Enum.Material.Metal)
@@ -384,13 +384,13 @@ do
 		local soupTop = P(g, "PotSoup", Vector3.new(0.25, 2.3, 2.3), CFrame.new(59.5, 6.2, z - 1.7) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(255, 150, 60), Enum.Material.Neon, Enum.PartType.Cylinder)
 		soupTop.CastShadow = false
 	end
-	-- 冰箱
+	-- Fridge
 	P(g, "Fridge", Vector3.new(4.2, 9.5, 5), CFrame.new(59.8, 4.75, 16), Color3.fromRGB(225, 232, 238), Enum.Material.Metal)
 	P(g, "FridgeDoorLine", Vector3.new(0.2, 0.25, 4.6), CFrame.new(57.65, 6.4, 16), CHARCOAL)
 	P(g, "FridgeHandle", Vector3.new(0.25, 2.6, 0.3), CFrame.new(57.6, 5.2, 14.2), SILVER, Enum.Material.Metal)
 	local fridgeApple = ModelBuilder.Apple(g, Vector3.zero, 1.3, Color3.fromRGB(226, 48, 48))
 	fridgeApple:PivotTo(CFrame.new(57.5, 8.2, 16) * CFrame.Angles(0, math.rad(-90), 0))
-	-- 貨架 + 罐頭/箱子
+	-- Shelves + cans/boxes
 	for level = 0, 2 do
 		P(g, "Shelf", Vector3.new(3.4, 0.3, 14), CFrame.new(60, 2.2 + level * 3, -30), WOOD_DARK, Enum.Material.Wood)
 		for i = 0, 5 do
@@ -401,23 +401,23 @@ do
 	for _, sx in { -36.8, -23.2 } do
 		P(g, "ShelfPost", Vector3.new(3.2, 9.6, 0.4), CFrame.new(60, 4.8, sx), WOOD_DARK, Enum.Material.Wood)
 	end
-	-- 紙箱堆
+	-- Crate stack
 	for i, pos in { { 52, 1.6, -34 }, { 55.5, 1.6, -33 }, { 53.8, 4.6, -33.6 } } do
 		P(g, "Crate", Vector3.new(3.2, 3.2, 3.2), CFrame.new(pos[1], pos[2], pos[3]) * CFrame.Angles(0, math.rad(i * 14), 0), Color3.fromRGB(196, 158, 110), Enum.Material.Wood)
 		P(g, "CrateTape", Vector3.new(3.3, 0.5, 0.7), CFrame.new(pos[1], pos[2] + 1.35, pos[3]) * CFrame.Angles(0, math.rad(i * 14), 0), Color3.fromRGB(170, 132, 88))
 	end
 end
 
--- ===== 牆面裝飾：海報、時鐘、獎盃櫃、植物 =====
+-- ===== Wall decor: posters, clock, trophy case, plants =====
 local function poster(x, y, z, ry, bg, text, fg)
 	signBoard("Poster", 6.5, 8.5, x, y, z, ry, bg, text, fg)
 end
-poster(-20, 10.5, 42.6, 180, Color3.fromRGB(250, 243, 228), "洗手\n再吃飯！", TEAL_DARK)
-poster(20, 10.5, 42.6, 180, RED, "禁止\n玩食物\n（叉子除外）", Color3.fromRGB(255, 240, 210))
-poster(-62.6, 10.5, 8, 90, TEAL, "排隊\n領餐\n→", Color3.fromRGB(255, 255, 255))
-poster(-62.6, 10.5, -12, 90, Color3.fromRGB(250, 243, 228), "今日特餐\n蘋果叉子", RED)
+poster(-20, 10.5, 42.6, 180, Color3.fromRGB(250, 243, 228), "WASH HANDS\nBEFORE EATING!", TEAL_DARK)
+poster(20, 10.5, 42.6, 180, RED, "NO\nPLAYING WITH FOOD\n(forks excepted)", Color3.fromRGB(255, 240, 210))
+poster(-62.6, 10.5, 8, 90, TEAL, "QUEUE HERE\nFOR FOOD\n→", Color3.fromRGB(255, 255, 255))
+poster(-62.6, 10.5, -12, 90, Color3.fromRGB(250, 243, 228), "TODAY\'S SPECIAL\nAPPLE FORK", RED)
 
--- 時鐘（南牆）
+-- Clock (south wall)
 do
 	local clock = P(scene, "Clock", Vector3.new(0.5, 5.2, 5.2), CFrame.new(0, 13.8, 42.7) * CFrame.Angles(0, math.rad(90), 0), CREAM_WALL, Enum.Material.SmoothPlastic, Enum.PartType.Cylinder)
 	clock.CastShadow = false
@@ -426,7 +426,7 @@ do
 	P(scene, "ClockMinute", Vector3.new(0.14, 2.3, 0.14), CFrame.new(0, 14.6, 42.35) * CFrame.Angles(0, 0, math.rad(35)), RED)
 end
 
--- 盆栽（四角）
+-- Potted plants (corners)
 for _, pos in { { -58, -38 }, { -58, 38 }, { 58, -38 }, { -58, 20 } } do
 	local pot = P(scene, "PlantPot", Vector3.new(2.6, 3.0, 3.0), CFrame.new(pos[1], 1.3, pos[2]) * CFrame.Angles(0, 0, math.rad(90)), Color3.fromRGB(190, 100, 70), Enum.Material.Concrete, Enum.PartType.Cylinder)
 	pot.CastShadow = true
@@ -439,13 +439,13 @@ for _, pos in { { -58, -38 }, { -58, 38 }, { 58, -38 }, { -58, 20 } } do
 	end
 end
 
--- 垃圾桶 + 回收桶
+-- Trash bins + recycling bin
 for _, pos in { { -56, -18, CHARCOAL }, { -56, -14.5, TEAL }, { 40, 36, CHARCOAL } } do
 	P(scene, "TrashBin", Vector3.new(3.0, 3.4, 3.4), CFrame.new(pos[1], 1.7, pos[2]) * CFrame.Angles(0, 0, math.rad(90)), pos[3], Enum.Material.Metal, Enum.PartType.Cylinder)
 	P(scene, "TrashRim", Vector3.new(0.4, 3.7, 3.7), CFrame.new(pos[1], 3.5, pos[2]) * CFrame.Angles(0, 0, math.rad(90)), SILVER, Enum.Material.Metal, Enum.PartType.Cylinder)
 end
 
--- 出生點（西側空地，面對路徑）
+-- Spawn point (west open area, facing the path)
 local spawn = Instance.new("SpawnLocation")
 spawn.Name = "MapSpawn"
 spawn.Enabled = false -- Main.server enables this only during a match
@@ -459,9 +459,9 @@ spawn.Neutral = true
 spawn.AllowTeamChangeOnTouch = false
 spawn.Duration = 0
 spawn.Parent = scene
-signBoard("SpawnSign", 12, 2.6, -52, 6.5, 32.5, 180, TEAL_DARK, "守衛集合點", Color3.fromRGB(255, 255, 255))
+signBoard("SpawnSign", 12, 2.6, -52, 6.5, 32.5, 180, TEAL_DARK, "DEFENDER RALLY POINT", Color3.fromRGB(255, 255, 255))
 
--- 空氣中漂浮灰塵（氛圍粒子）
+-- Floating dust in the air (atmosphere particles)
 do
 	local anchor = box("DustAnchor", 1, 1, 1, 0, 9, 0, CHARCOAL)
 	anchor.Transparency = 1
@@ -478,7 +478,7 @@ do
 	dust.Parent = anchor
 end
 
--- ===== 結構碰撞：地板/牆/櫃檯/餐桌/金庫等可站可擋；裝飾維持穿透 =====
+-- ===== Structural collision: floor/walls/counters/tables/vault etc. are standable & blocking; decor stays non-collidable =====
 local STRUCTURAL = {
 	"FloorBase", "Wall", "DoorLintel", "EntranceDoor", "CounterBody", "CounterTop",
 	"TableTop", "Bench", "Pedestal", "VaultBody", "VaultRoof", "Stove", "Fridge",

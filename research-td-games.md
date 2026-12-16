@@ -1,3 +1,5 @@
+> **Internal research notes (2026-12-16).** Market research on successful Roblox tower-defense games (Anime Adventures, Toilet Tower Defense, Tower Defense Simulator, Garden Tower Defense, and others): dated CCU/visit snapshots with sources, what drives retention, why similar games fail, and what Cafeteria Defense should copy or avoid. The body below is mostly in English with some original-language notes; locked decisions are summarized in `DESIGN.md`.
+
 # Roblox Tower Defense Research — for 食堂塔防 Cafeteria Defense
 
 **Researched:** 2026-12-16 (Asia/Taipei)  

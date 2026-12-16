@@ -1,19 +1,18 @@
--- GameData.luau — 食堂塔防全部數值定義（伺服器與客戶端共用）
--- 設計依據見 research.md：6 塔分工、每型上限防 spam、敵人每種教一個反制。
+-- GameData.luau — all balance definitions for Cafeteria Defense (shared by server and client)
+-- Design basis: see research.md — 6 towers with distinct roles, per-type caps to prevent spam, and each enemy type teaches one counter.
 
 local GameData = {}
 
 GameData.StartCash = 260
 GameData.StartLives = 20
 GameData.SellRefund = 0.7
-GameData.GridSize = 4 -- 放置格邊長（studs）
+GameData.GridSize = 4 -- placement grid cell size (studs)
 
--- 塔定義：levels[1..3]，cost 為該級價格（1 級=建造價，2/3 級=升級價）
+-- Tower definitions: levels[1..3]; cost is that level's price (level 1 = build cost, levels 2/3 = upgrade costs)
 GameData.Towers = {
 	Launcher = {
-		Name = "蘋果叉子發射器",
-		EnName = "Apple-Fork Launcher",
-		Desc = "便宜可靠，叉子連發。早期主力。",
+		Name = "Apple Fork Launcher",
+		Desc = "Cheap and reliable, fires forks in rapid succession. Your early-game workhorse.",
 		Role = "DPS",
 		Cap = 14,
 		Color = Color3.fromRGB(235, 64, 64),
@@ -24,9 +23,8 @@ GameData.Towers = {
 		},
 	},
 	Ladle = {
-		Name = "湯勺濺射炮",
-		EnName = "Soup Ladle Splash",
-		Desc = "整勺熱湯潑出去，範圍傷害清人潮。",
+		Name = "Soup Ladle Splash Cannon",
+		Desc = "Hurls a whole ladle of hot soup for splash damage that clears crowds.",
 		Role = "AoE",
 		Cap = 10,
 		Color = Color3.fromRGB(245, 166, 35),
@@ -37,9 +35,8 @@ GameData.Towers = {
 		},
 	},
 	Sniper = {
-		Name = "筷子狙擊塔",
-		EnName = "Chopstick Sniper",
-		Desc = "只能放供餐櫃檯高台。超遠程，能打隱形與飛行。",
+		Name = "Chopstick Sniper",
+		Desc = "Can only be placed on the serving-counter high ground. Extreme range; can hit hidden and flying enemies.",
 		Role = "Sniper",
 		Cap = 8,
 		HillOnly = true,
@@ -53,9 +50,8 @@ GameData.Towers = {
 		},
 	},
 	Freezer = {
-		Name = "牛奶盒冷凍機",
-		EnName = "Milk-Carton Freezer",
-		Desc = "噴冰牛奶減速敵人，專治狂奔者。",
+		Name = "Milk Carton Freezer",
+		Desc = "Sprays icy milk to slow enemies down. The bane of Late Runners.",
 		Role = "Slow",
 		Cap = 8,
 		Color = Color3.fromRGB(170, 225, 255),
@@ -66,9 +62,8 @@ GameData.Towers = {
 		},
 	},
 	TrayStacker = {
-		Name = "餐盤堆疊機",
-		EnName = "Tray Stacker",
-		Desc = "不打人，每波結束產叉子。約 6 波回本。",
+		Name = "Tray Stacker",
+		Desc = "Doesn't attack; produces forks at the end of each wave. Pays for itself in about 6 waves.",
 		Role = "Economy",
 		Cap = 8,
 		Color = Color3.fromRGB(120, 220, 140),
@@ -79,9 +74,8 @@ GameData.Towers = {
 		},
 	},
 	Bell = {
-		Name = "午餐鈴",
-		EnName = "Lunch Bell",
-		Desc = "鈴聲光環：範圍內塔攻速與傷害提升。",
+		Name = "Lunch Bell",
+		Desc = "Bell aura: towers in range gain fire rate and damage.",
 		Role = "Support",
 		Cap = 2,
 		Color = Color3.fromRGB(255, 215, 90),
@@ -94,35 +88,35 @@ GameData.Towers = {
 }
 GameData.TowerOrder = { "Launcher", "Ladle", "Freezer", "Sniper", "TrayStacker", "Bell" }
 
--- 敵人定義
+-- Enemy definitions
 GameData.Enemies = {
 	Monitor = {
-		Name = "風紀股長", HP = 26, Speed = 5.2, Reward = 7, Damage = 1, Scale = 1,
+		Name = "Hall Monitor", HP = 26, Speed = 5.2, Reward = 7, Damage = 1, Scale = 1,
 	},
 	Runner = {
-		Name = "遲到狂奔者", HP = 20, Speed = 9.5, Reward = 8, Damage = 1, Scale = 0.95,
+		Name = "Late Runner", HP = 20, Speed = 9.5, Reward = 8, Damage = 1, Scale = 0.95,
 	},
 	Swarm = {
-		Name = "排隊學生", HP = 13, Speed = 6.4, Reward = 4, Damage = 1, Scale = 0.85,
+		Name = "Queue Student", HP = 13, Speed = 6.4, Reward = 4, Damage = 1, Scale = 0.85,
 	},
 	ShieldTeacher = {
-		Name = "餐盤盾老師", HP = 150, Speed = 3.8, Reward = 18, Damage = 2, Scale = 1.1, Armor = 0.45,
+		Name = "Tray-Shield Teacher", HP = 150, Speed = 3.8, Reward = 18, Damage = 2, Scale = 1.1, Armor = 0.45,
 	},
 	Undercover = {
-		Name = "臥底校長", HP = 90, Speed = 6.0, Reward = 22, Damage = 2, Scale = 1, Hidden = true,
+		Name = "Undercover Principal", HP = 90, Speed = 6.0, Reward = 22, Damage = 2, Scale = 1, Hidden = true,
 	},
 	Drone = {
-		Name = "沒收無人機", HP = 70, Speed = 7.2, Reward = 20, Damage = 2, Scale = 1, Flying = true,
+		Name = "Confiscation Drone", HP = 70, Speed = 7.2, Reward = 20, Damage = 2, Scale = 1, Flying = true,
 	},
 	VicePrincipal = {
-		Name = "副校長", HP = 650, Speed = 3.4, Reward = 160, Damage = 6, Scale = 1.35, MiniBoss = true, StunAura = true,
+		Name = "Vice Principal", HP = 650, Speed = 3.4, Reward = 160, Damage = 6, Scale = 1.35, MiniBoss = true, StunAura = true,
 	},
 	Principal = {
-		Name = "校長本尊", HP = 2600, Speed = 2.9, Reward = 900, Damage = 20, Scale = 1.7, Boss = true,
+		Name = "The Principal", HP = 2600, Speed = 2.9, Reward = 900, Damage = 20, Scale = 1.7, Boss = true,
 	},
 }
 
--- 波次：{ {敵種, 數量, 間隔秒}, ... }，20 波（快速模式取前 15）
+-- Waves: { {enemy type, count, interval in seconds}, ... }, 20 waves (quick mode uses the first 15)
 GameData.Waves = {
 	{ { "Monitor", 6, 1.1 } },
 	{ { "Monitor", 10, 0.9 } },
@@ -146,18 +140,18 @@ GameData.Waves = {
 	{ { "Principal", 1, 1 }, { "Monitor", 16, 0.6 }, { "Runner", 16, 0.5 } },
 }
 
--- 每波完成獎勵（叉子）
+-- Wave completion reward (forks)
 function GameData.WaveReward(wave: number): number
 	return 60 + wave * 14
 end
 
--- 敵血隨波次微調（組成施壓為主，血量只緩漲）
+-- Enemy HP scaling by wave (pressure comes mainly from composition; HP only rises slowly)
 function GameData.HPScale(wave: number): number
 	return 1 + (wave - 1) * 0.06
 end
 
--- 地圖幾何（與場景建造共用，確保路徑/格子一致）
--- 食堂範圍 x∈[-62,62], z∈[-42,42]；路徑 S 彎三條橫道
+-- Map geometry (shared with scene building, so path/grid stay consistent)
+-- Cafeteria bounds x∈[-62,62], z∈[-42,42]; the path is an S-curve with three horizontal lanes
 GameData.PathPoints = {
 	Vector3.new(-70, 0, -26),
 	Vector3.new(34, 0, -26),
@@ -167,12 +161,12 @@ GameData.PathPoints = {
 	Vector3.new(52, 0, 26),
 }
 GameData.Bounds = { MinX = -58, MaxX = 58, MinZ = -38, MaxZ = 38 }
--- 供餐櫃檯高台區（狙擊塔限定）：兩段櫃檯
+-- Serving-counter high ground (sniper-only): two counter sections
 GameData.HillZones = {
 	{ MinX = -24, MaxX = 24, MinZ = -19, MaxZ = -15, TopY = 4.2 },
 	{ MinX = -24, MaxX = 24, MinZ = 15, MaxZ = 19, TopY = 4.2 },
 }
--- 不可放置區（餐桌群、廚房、雕像、金庫等裝飾佔位）
+-- No-placement zones (placeholder footprints for table clusters, kitchen, statue, vault, etc.)
 GameData.BlockedZones = {
 	{ MinX = -52, MaxX = -40, MinZ = -14, MaxZ = -6 },
 	{ MinX = -52, MaxX = -40, MinZ = 6, MaxZ = 14 },
@@ -185,13 +179,13 @@ local function inZone(x: number, z: number, zone): boolean
 	return x >= zone.MinX and x <= zone.MaxX and z >= zone.MinZ and z <= zone.MaxZ
 end
 
--- 檢查格子中心是否可放置；回傳 (可否, 地面Y)
+-- Checks whether a grid cell center can be placed on; returns (can place, ground Y)
 function GameData.CanPlace(towerId: string, x: number, z: number): (boolean, number)
 	local b = GameData.Bounds
 	if x < b.MinX or x > b.MaxX or z < b.MinZ or z > b.MaxZ then
 		return false, 0
 	end
-	-- 路徑寬 7：格子中心距任一路徑段 < 5.5 不可放
+	-- Path width 7: a cell center within 5.5 of any path segment cannot be placed on
 	local pts = GameData.PathPoints
 	for i = 1, #pts - 1 do
 		local a, c = pts[i], pts[i + 1]
@@ -222,7 +216,7 @@ function GameData.CanPlace(towerId: string, x: number, z: number): (boolean, num
 		return false, 0
 	end
 	if hillY then
-		return false, 0 -- 櫃檯面留給狙擊塔
+		return false, 0 -- countertop is reserved for the Chopstick Sniper
 	end
 	return true, 0
 end

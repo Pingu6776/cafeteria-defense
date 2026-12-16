@@ -1,3 +1,5 @@
+> **Internal research notes (2026-12-16).** Craft/technical research for building everything in Luau via Rojo: detailed Part-built models and scenes, professional game UI, game feel/VFX, and why external Creator Store/Toolbox assets are unsafe to use. The body below is mostly in English with some original-language notes; the resulting rules are in `AGENTS.md` and `DESIGN.md`.
+
 # 食堂塔防 Cafeteria Defense — Craft Research (code-only / Rojo)
 
 Date: 2026-12-16. Constraint: everything built in Luau via Rojo, no Studio GUI authoring.

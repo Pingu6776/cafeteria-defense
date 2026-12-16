@@ -1,3 +1,5 @@
+> **Internal research notes (2026-12-16).** Synthesis of the market and craft research behind Cafeteria Defense: key conclusions on successful Roblox tower-defense games, the visual/UI/audio craft recipe (self-made Part models, ViewportFrame icons, built-in sounds, no external assets), and the design decisions that follow from them. Detailed sources are in `research-td-games.md` and `research-craft.md`. The body below is kept in its original language; the locked decisions are summarized in English in `DESIGN.md`.
+
 # 食堂塔防 Cafeteria Defense — 研究彙整與設計決策
 
 日期：2026-12-16。詳細來源見 `research-td-games.md`（成功案例）與 `research-craft.md`（工藝/資源），均含 URL 與日期標記。
