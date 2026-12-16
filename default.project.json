@@ -1,0 +1,177 @@
+{
+  "name": "cafeteria-defense",
+  "tree": {
+    "$className": "DataModel",
+    "Lighting": {
+      "$properties": {
+        "Technology": "Future",
+        "ClockTime": 15.2,
+        "Brightness": 2.6
+      }
+    },
+    "ReplicatedStorage": {
+      "Remotes": {
+        "$className": "Folder",
+        "Fx": {
+          "$className": "RemoteEvent"
+        },
+        "GameState": {
+          "$className": "RemoteEvent"
+        },
+        "PlaceTower": {
+          "$className": "RemoteEvent"
+        },
+        "RestartGame": {
+          "$className": "RemoteEvent"
+        },
+        "SellTower": {
+          "$className": "RemoteEvent"
+        },
+        "SetSpeed": {
+          "$className": "RemoteEvent"
+        },
+        "SetTargetMode": {
+          "$className": "RemoteEvent"
+        },
+        "StartWave": {
+          "$className": "RemoteEvent"
+        },
+        "UpgradeTower": {
+          "$className": "RemoteEvent"
+        },
+        "StartMatch": {
+          "$className": "RemoteEvent"
+        },
+        "ReturnToLobby": {
+          "$className": "RemoteEvent"
+        },
+        "ProfileUpdate": {
+          "$className": "RemoteEvent"
+        },
+        "NpcDialogue": {
+          "$className": "RemoteEvent"
+        },
+        "Toast": {
+          "$className": "RemoteEvent"
+        },
+        "OpenScreen": {
+          "$className": "RemoteEvent"
+        },
+        "RequestSync": {
+          "$className": "RemoteEvent"
+        }
+      },
+      "Shared": {
+        "$path": "src/shared"
+      }
+    },
+    "ServerScriptService": {
+      "$path": "src/server"
+    },
+    "SoundService": {
+      "$properties": {
+        "RespectFilteringEnabled": true
+      }
+    },
+    "StarterPlayer": {
+      "StarterPlayerScripts": {
+        "$path": "src/client"
+      },
+      "$properties": {
+        "CharacterWalkSpeed": 18,
+        "CharacterJumpPower": 52
+      }
+    },
+    "Workspace": {
+      "$properties": {
+        "FilteringEnabled": true,
+        "Gravity": 196.2
+      },
+      "MapSafetyFloor": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "CanCollide": true,
+          "CanQuery": true,
+          "CanTouch": false,
+          "Size": [
+            150,
+            2,
+            112
+          ],
+          "Position": [
+            0,
+            -0.88,
+            0
+          ],
+          "Color": [
+            0.47,
+            0.45,
+            0.43
+          ],
+          "Material": "Concrete",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth"
+        }
+      },
+      "LobbySafetyFloor": {
+        "$className": "Part",
+        "$properties": {
+          "Anchored": true,
+          "CanCollide": true,
+          "CanQuery": true,
+          "CanTouch": false,
+          "Size": [
+            140,
+            2,
+            110
+          ],
+          "Position": [
+            400,
+            -0.88,
+            0
+          ],
+          "Color": [
+            0.47,
+            0.45,
+            0.43
+          ],
+          "Material": "Concrete",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth"
+        }
+      },
+      "LobbySpawn": {
+        "$className": "SpawnLocation",
+        "$properties": {
+          "Anchored": true,
+          "CanCollide": true,
+          "CanQuery": true,
+          "CanTouch": false,
+          "Size": [
+            10,
+            1,
+            10
+          ],
+          "Position": [
+            400,
+            0.62,
+            32
+          ],
+          "Color": [
+            0.24,
+            0.59,
+            0.58
+          ],
+          "Material": "SmoothPlastic",
+          "TopSurface": "Smooth",
+          "BottomSurface": "Smooth",
+          "Neutral": true,
+          "Enabled": true,
+          "AllowTeamChangeOnTouch": false,
+          "Duration": 0
+        }
+      }
+    }
+  }
+}

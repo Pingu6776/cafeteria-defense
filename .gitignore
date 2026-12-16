@@ -1,0 +1,19 @@
+# Roblox build outputs (regenerate with `rojo build`)
+*.rbxl
+*.rbxlx
+*.rbxm
+*.rbxmx
+
+# Rojo / tooling
+.rojo/
+sourcemap.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets — never commit
+.env
+*.token
